@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EventSeat A/B Test — Project 2 Culmination</title>
+<style>
+  :root{
+    --green:#154734;
+    --green-dark:#0d2f21;
+    --green-light:#e7efe9;
+    --gold:#FFB81C;
+    --gold-dark:#d99a00;
+    --ink:#1c2321;
+    --muted:#5a6763;
+    --line:#dde3df;
+    --bg:#f4f6f4;
+    --card:#ffffff;
+    --danger:#b3261e;
+    --ok:#1e7a3d;
+    --radius:10px;
+    --shadow: 0 1px 3px rgba(21,71,52,0.08), 0 1px 2px rgba(21,71,52,0.06);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.5;
+    padding-bottom:80px;
+  }
+  a{color:var(--green);}
+  h1,h2,h3,h4{font-weight:700; color:var(--green-dark); margin:0 0 8px;}
+  .container{max-width:880px; margin:0 auto; padding:0 20px;}
+
+  /* Header */
+  header.top{
+    background:linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+    color:#fff;
+    padding:22px 0 18px;
+    box-shadow:var(--shadow);
+    position:sticky; top:0; z-index:50;
+  }
+  header.top .container{display:flex; flex-direction:column; gap:10px;}
+  .brand-row{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+  .brand-title{display:flex; align-items:center; gap:10px;}
+  .brand-title .badge{
+    width:38px;height:38px;border-radius:8px;background:var(--gold);
+    display:flex;align-items:center;justify-content:center;color:var(--green-dark);
+    font-weight:800; font-size:16px; flex-shrink:0;
+  }
+  .brand-title h1{color:#fff; font-size:19px; margin:0;}
+  .brand-title .sub{color:#cfe3d6; font-size:12.5px; margin-top:2px;}
+  .save-indicator{font-size:12.5px; color:#d8ead9; display:flex; align-items:center; gap:6px;}
+  .save-dot{width:7px;height:7px;border-radius:50%; background:var(--gold); flex-shrink:0;}
+
+  .name-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .name-row label{font-size:12.5px; color:#dcefe1;}
+  .name-row input{
+    padding:7px 10px; border-radius:6px; border:1px solid transparent; font-size:13.5px;
+    min-width:220px;
+  }
+
+  /* Progress */
+  .progress-wrap{background:rgba(255,255,255,0.14); border-radius:999px; height:10px; overflow:hidden; margin-top:4px;}
+  .progress-bar{height:100%; background:linear-gradient(90deg, var(--gold), #ffd76b); width:0%; transition:width .35s ease;}
+  .progress-label{font-size:12.5px; color:#eaf3ec; display:flex; justify-content:space-between; margin-top:4px;}
+
+  main{padding-top:22px;}
+
+  .section{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:18px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .section-head{
+    padding:16px 20px;
+    display:flex; align-items:center; gap:12px;
+    border-bottom:1px solid var(--line);
+    background:var(--green-light);
+  }
+  .section-num{
+    width:30px;height:30px;border-radius:50%;
+    background:var(--green); color:#fff; font-weight:700; font-size:13px;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .section.locked .section-num{background:#b7c1bb;}
+  .section-head h2{font-size:16.5px; margin:0;}
+  .section-head .section-sub{font-size:12px; color:var(--muted); margin-top:1px;}
+  .lock-pill{
+    margin-left:auto; font-size:11.5px; background:#eef1ef; color:var(--muted);
+    padding:4px 10px; border-radius:999px; border:1px solid var(--line); white-space:nowrap;
+  }
+  .lock-pill.complete{background:#e4f4e8; color:var(--ok); border-color:#bfe3c9;}
+  .section-body{padding:20px;}
+  .locked-msg{padding:16px 20px; font-size:13.5px; color:var(--muted); display:flex; gap:8px; align-items:center;}
+
+  .intro-box{
+    background:#fbf6e8; border:1px solid #f0e0ac; border-radius:8px;
+    padding:12px 14px; font-size:13.5px; color:#5c4a12; margin-bottom:16px;
+  }
+  .intro-box.blue{background:#eef3fb; border-color:#c9dbf3; color:#1f3a5c;}
+  .intro-box strong{color:inherit;}
+
+  .question{margin-bottom:20px;}
+  .question:last-child{margin-bottom:0;}
+  .question label.qlabel{display:block; font-weight:600; font-size:14px; margin-bottom:6px;}
+  .question .qmeta{font-size:12px; color:var(--muted); margin-bottom:6px;}
+  textarea{
+    width:100%; min-height:110px; padding:10px 12px; font-size:14px;
+    border:1px solid var(--line); border-radius:8px; font-family:inherit; resize:vertical;
+    background:#fcfdfc;
+  }
+  textarea:disabled, input:disabled{background:#f0f1f0; color:#8a938e; cursor:not-allowed;}
+  textarea:focus, input:focus, select:focus{outline:2px solid var(--gold); outline-offset:1px; border-color:var(--green);}
+  .wc-row{font-size:12px; color:var(--muted); margin-top:6px;}
+
+  input[type="text"], input[type="number"]{
+    padding:9px 11px; border:1px solid var(--line); border-radius:8px; font-size:14px; width:100%;
+    background:#fcfdfc;
+  }
+
+  table.results-table{width:100%; border-collapse:collapse; font-size:13.5px; margin:10px 0 18px;}
+  table.results-table th, table.results-table td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left;}
+  table.results-table th{background:var(--green-light); color:var(--green-dark); font-size:12px; text-transform:uppercase; letter-spacing:.03em;}
+  table.results-table td.num{text-align:right; font-variant-numeric:tabular-nums;}
+
+  .bar-metric{margin-bottom:14px;}
+  .bar-metric .bm-label{font-size:12.5px; font-weight:600; margin-bottom:4px; display:flex; justify-content:space-between;}
+  .bar-row{display:flex; align-items:center; gap:8px; margin-bottom:3px;}
+  .bar-row .bar-tag{font-size:11px; width:52px; flex-shrink:0; color:var(--muted);}
+  .bar-track{flex:1; background:#eef1ef; border-radius:5px; height:14px; overflow:hidden;}
+  .bar-fill{height:100%; border-radius:5px;}
+  .bar-fill.control{background:var(--green);}
+  .bar-fill.timer{background:var(--gold-dark);}
+  .bar-val{font-size:11px; width:60px; text-align:right; flex-shrink:0; font-variant-numeric:tabular-nums;}
+
+  .matrix-table{width:100%; border-collapse:collapse; font-size:13px; margin-bottom:16px;}
+  .matrix-table th, .matrix-table td{padding:9px 8px; border-bottom:1px solid var(--line); text-align:center;}
+  .matrix-table th{background:var(--green-light); font-size:11.5px; color:var(--green-dark);}
+  .matrix-table td:first-child, .matrix-table th:first-child{text-align:left; font-weight:600;}
+  .matrix-table input[type="radio"]{width:16px; height:16px;}
+
+  .quiz-q{border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:12px; background:#fcfdfc;}
+  .quiz-q .qn{font-size:13px; font-weight:600; margin-bottom:8px;}
+  .quiz-opt{display:flex; align-items:center; gap:8px; padding:5px 0; font-size:13.5px;}
+  .quiz-opt input{flex-shrink:0;}
+
+  .file-drop{
+    border:1.5px dashed var(--line); border-radius:8px; padding:14px; text-align:center; font-size:13px;
+    color:var(--muted); background:#fbfcfb; cursor:pointer;
+  }
+  .file-drop.has-file{border-color:var(--ok); background:#f2faf4; color:var(--ok);}
+  .file-preview{display:flex; align-items:center; gap:10px; margin-top:8px;}
+  .file-preview img{max-width:130px; max-height:90px; border-radius:6px; border:1px solid var(--line);}
+  .file-preview .fname{font-size:12px; color:var(--muted); word-break:break-all;}
+  .remove-file{font-size:11.5px; color:var(--danger); background:none; border:none; cursor:pointer; text-decoration:underline; padding:0;}
+
+  .calc-link{
+    display:inline-block; margin-top:6px; font-size:12.5px; padding:6px 12px; border-radius:6px;
+    background:var(--green); color:#fff; text-decoration:none; font-weight:600;
+    border:none; font-family:inherit; cursor:pointer;
+  }
+  .calc-link:hover{background:var(--green-dark);}
+
+  .checkbox-row{display:flex; align-items:flex-start; gap:10px; font-size:14px; padding:12px 14px; background:var(--green-light); border-radius:8px;}
+  .checkbox-row input{margin-top:3px; width:16px; height:16px; flex-shrink:0;}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:8px;
+    border:none; font-size:14px; font-weight:600; cursor:pointer; background:var(--green); color:#fff;
+    transition: background .15s;
+  }
+  .btn:hover{background:var(--green-dark);}
+  .btn:disabled{background:#c6cdc9; cursor:not-allowed;}
+  .btn.gold{background:var(--gold); color:var(--green-dark);}
+  .btn.gold:hover:not(:disabled){background:var(--gold-dark);}
+  .btn.ghost{background:transparent; color:var(--green); border:1px solid var(--green);}
+
+  .req-checklist{font-size:12px; color:var(--muted); margin:14px 0; padding:12px 14px; background:#fafbfa; border:1px solid var(--line); border-radius:8px;}
+  .req-checklist ul{margin:6px 0 0; padding-left:18px;}
+  .req-checklist li.met{color:var(--ok);}
+  .req-checklist li.unmet{color:var(--danger);}
+
+  footer.pagefoot{text-align:center; font-size:11.5px; color:var(--muted); padding:24px 0 10px;}
+
+  .concept-divider{border-top:2px dashed var(--line); margin:26px 0 18px; padding-top:18px;}
+  .concept-divider h3{font-size:15px; color:var(--green-dark);}
+
+  @media (max-width:600px){
+    .brand-title h1{font-size:16.5px;}
+    .name-row input{min-width:0; flex:1;}
+    table.results-table{font-size:12px;}
+    .matrix-table{font-size:11px;}
+    .matrix-table th, .matrix-table td{padding:6px 4px;}
+  }
+
+  .toast{
+    position:fixed; bottom:18px; left:50%; transform:translateX(-50%) translateY(10px);
+    background:var(--green-dark); color:#fff; padding:11px 20px; border-radius:8px; font-size:13.5px;
+    box-shadow:0 4px 14px rgba(0,0,0,.2); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s;
+    z-index:999; max-width:90%; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="container">
+    <div class="brand-row">
+      <div class="brand-title">
+        <div class="badge">ES</div>
+        <div>
+          <h1>EventSeat A/B Test — Culmination to Project 2</h1>
+          <div class="sub">Consumer Behavior · Interactive A/B Test and CB Applications Analysis</div>
+        </div>
+      </div>
+      <div class="save-indicator" id="saveIndicator"><span class="save-dot"></span><span id="saveText">Not saved yet</span></div>
+    </div>
+    <div class="name-row">
+      <label for="studentName">Student Name (required):</label>
+      <input type="text" id="studentName" placeholder="Full name, as it should appear on your grade">
+    </div>
+    <div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="progress-label"><span id="progressText">Progress: 0%</span><span id="progressSub"></span></div>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="app"></main>
+
+<footer class="pagefoot">
+  EventSeat is a fictional company created for classroom use. All data in this exercise is simulated for instructional purposes.
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================================
+   EVENTSEAT A/B TEST — PROJECT 2 CULMINATION
+   Single-file, client-side, no backend. All state in localStorage.
+   ========================================================================= */
+
+(function(){
+"use strict";
+
+const STORAGE_KEY = "eventseat_abtest_state_v2";
+const VKEY = "EVENTSEAT-AB-2026-KEY"; // shared obfuscation key (also used by instructor-decoder.html)
+
+/* ---------------------------------------------------------------------
+   RESULT DATA (ground truth for the case)
+--------------------------------------------------------------------- */
+const RESULTS = {
+  control: { visitors:326000, purchases:2929, cr:0.898, addons:481, aov:509, rpv:4.57, futureRev:132, timeOnSite:8.7 },
+  timer:   { visitors:326287, purchases:3240, cr:0.993, addons:420, aov:462, rpv:4.58, futureRev:98,  timeOnSite:6.1 }
+};
+RESULTS.control.addonRate = +(RESULTS.control.addons / RESULTS.control.purchases * 100).toFixed(2);
+RESULTS.timer.addonRate   = +(RESULTS.timer.addons / RESULTS.timer.purchases * 100).toFixed(2);
+
+/* ---------------------------------------------------------------------
+   SECTION / QUESTION CONFIG
+--------------------------------------------------------------------- */
+const SECTIONS = [
+  {
+    id:"consumer", number:1, title:"Consumer Perspective", type:"text",
+    subtitle:"You have not seen any results yet.",
+    intro:"Imagine EventSeat, a ticket marketplace competing with Ticketmaster and StubHub. While buying concert or sports game tickets, you select your seats and see a message: <strong>\"Your seats are reserved for 5 minutes\"</strong> with a live countdown timer. Answer the questions below based on your own reaction as a consumer &mdash; before you see any company data.",
+    questions:[
+      {id:"q1", prompt:"Imagine you are purchasing concert or sports game tickets and encounter the countdown timer described above. What thoughts would go through your mind as you watch it count down?"},
+      {id:"q2", prompt:"Would the countdown timer make you more likely or less likely to complete your purchase? More or less likely to shop around and compare prices with alternatives like StubHub? Explain why, drawing on your own reasoning as a consumer."},
+      {id:"q3", prompt:"Would the countdown timer make you spend more money or less money during checkout (for example, on upgraded seats or add-ons)? Explain why."}
+    ]
+  },
+  {
+    id:"influence", number:2, title:"Principles of Influence", type:"text",
+    subtitle:"Still no results. This section is graded manually — there is no answer key.",
+    intro:"These questions are intentionally specific to material covered in <strong>our</strong> lecture on principles of influence. Generic outside sources will not fully answer them.",
+    questions:[
+      {id:"q4", prompt:"Which of Cialdini's principles of influence is most relevant to the countdown timer? Explain why, referencing the definition of the principle."},
+      {id:"q5", prompt:"Give one example we discussed in our Principles of Influence lecture (not the countdown timer itself) that illustrates the same principle you identified above. Describe the example and explain how it demonstrates that principle."}
+    ]
+  },
+  {
+    id:"deceptive", number:3, title:"Deceptive Design", type:"text",
+    subtitle:"Still no results. This section is graded manually — there is no answer key.",
+    intro:"Draw on our lecture covering deceptive design (sometimes called \"dark patterns\") and on <strong>deceptive.design</strong>, a public database of deceptive design patterns, real-world examples, and regulatory enforcement actions.",
+    questions:[
+      {id:"q6",
+       prompt:"Are fake countdown timers a design type that fits into one of the categories listed at deceptive.design/types? If so, which one — and why does the EventSeat timer fit that category?",
+       links:[{label:"View design pattern types ↗", url:"https://deceptive.design/types", masked:false}]},
+      {id:"q7",
+       prompt:"Using deceptive.design, find either (a) one real company example of this design pattern in use, or (b) one regulatory enforcement case related to it. Briefly describe what you found (the company or case name and what happened), and explain how it relates to the fake countdown timer EventSeat used.",
+       links:[
+         {label:"Option A: Browse real-world examples ↗", url:"https://deceptive.design/hall-of-shame/browse/?f_Type=Fake+urgency", masked:true},
+         {label:"Option B: View a regulatory enforcement case ↗", url:"https://deceptive.design/enforcement/competition-and-markets-authority-v-emma-sleep-gmbh?f_Deceptive+pattern=Fake+urgency", masked:true}
+       ]}
+    ]
+  },
+  {
+    id:"predictions", number:4, title:"Predictions", type:"predictions",
+    subtitle:"Commit to your predictions before you see any results.",
+    intro:"<strong>Key terms before you predict:</strong> <strong>Average Order Value (AOV)</strong> is the average dollar amount spent per completed purchase (total revenue &divide; number of purchases) &mdash; it only reflects spending among people who already decided to buy. <strong>Revenue Per Visitor (RPV)</strong> is total revenue divided by <em>all</em> visitors, including everyone who didn't purchase (total revenue &divide; total visitors). Because RPV blends both how many people convert and how much they spend, it's often considered a more complete single measure of an A/B test's overall business impact than Conversion Rate or AOV alone &mdash; a change that raises conversion but lowers spending (or vice versa) still shows its true net effect in RPV.<br><br>For each metric below, predict whether the <strong>Control</strong> group (normal checkout) or the <strong>Timer</strong> group (fake countdown) will perform higher, or whether you expect no meaningful difference. You will not be able to change these once results are revealed.",
+    matrix:[
+      {id:"conversion", label:"Conversion Rate"},
+      {id:"addon", label:"Add-On Purchase Rate"},
+      {id:"aov", label:"Average Order Value"},
+      {id:"rpv", label:"Revenue Per Visitor"},
+      {id:"futureRev", label:"Future EventSeat Revenue"},
+      {id:"timeOnSite", label:"Time on Site"}
+    ],
+    essay:{id:"q8", prompt:"Explain the reasoning behind your predictions above. Why do you expect the pattern you selected for at least two or three of the metrics?"}
+  },
+  {
+    id:"results", number:5, title:"Results", type:"results",
+    subtitle:"Results are now visible because you completed your predictions."
+  },
+  {
+    id:"statverify", number:6, title:"Statistical Verification", type:"statverify",
+    subtitle:"Test whether the differences you just saw are statistically significant.",
+    intro:"Use a two-proportion significance test (a two-proportion z-test, or an equivalent chi-square test) to evaluate the differences below for both metrics. You may use any calculator you like, including <a href=\"https://abtestguide.com/calc/?ua=100&ub=100&ca=50&cb=60&tail=2\" target=\"_blank\" rel=\"noopener\">this free A/B test significance calculator</a> &mdash; just overwrite the example numbers with the ones from this case. You'll upload a single screenshot below covering both calculations.",
+    pvalueQuestions:[
+      {id:"q9", metric:"Conversion Rate",
+       help:"Control: 2,929 purchases out of 326,000 visitors. Timer: 3,240 purchases out of 326,287 visitors."},
+      {id:"q10", metric:"Add-On Purchase Rate",
+       help:"Control: 481 add-on purchases out of 2,929 total purchases. Timer: 420 add-on purchases out of 3,240 total purchases."}
+    ],
+    questions:[
+      {id:"q11", prompt:"In plain language, what does a p-value tell you?"},
+      {id:"q12", prompt:"Based on the p-values you calculated above, what do these results mean specifically for EventSeat's business? Considering both statistical significance and practical/business significance, is the countdown timer working — is it having a net beneficial effect for the company? Explain your reasoning."}
+    ]
+  },
+  {
+    id:"kpi", number:7, title:"KPI Tradeoffs", type:"text",
+    subtitle:"Think critically about what each metric does and doesn't capture.",
+    questions:[
+      {id:"q13", prompt:"Why isn't a higher Conversion Rate alone enough to declare the Timer a success for EventSeat?"},
+      {id:"q14", prompt:"What are the strengths and weaknesses of Conversion Rate as a KPI?"},
+      {id:"q15", prompt:"What are the strengths and weaknesses of Average Order Value (AOV) as a KPI?"},
+      {id:"q16", prompt:"Why do experimenters often prefer Revenue Per Visitor (RPV) over Conversion Rate or AOV alone?"},
+      {id:"q17", prompt:"Based on everything you've seen in this case, which single KPI should EventSeat prioritize when deciding whether to launch the Timer feature company-wide? Justify your choice."}
+    ]
+  },
+  {
+    id:"cb", number:8, title:"Consumer Behavior Interpretation", type:"text",
+    subtitle:"Interpret the pattern of results using course concepts.",
+    questions:[
+      {id:"q18", prompt:"Using consumer behavior concepts from this course, explain why the Timer could increase Conversion Rate while simultaneously reducing Add-On Purchase Rate, AOV, and Time on Site."},
+      {id:"q19", prompt:"What does the lower \"Future EventSeat Revenue\" figure for the Timer group suggest about the long-term relationship between EventSeat and customers who experienced the timer?"},
+      {id:"q20", prompt:"Is the countdown timer best described as persuasion, manipulation, or both? Justify your position using course concepts."}
+    ]
+  },
+  {
+    id:"ethics", number:9, title:"Ethics and Public Policy", type:"text",
+    subtitle:"Consider the legal and ethical dimensions of the timer.",
+    questions:[
+      {id:"q21", prompt:"Is the countdown timer used in this experiment deceptive? Why or why not?"},
+      {id:"q22", prompt:"In general, at what point does a countdown timer (real or fake) cross the line from persuasive design into legally or ethically deceptive design?"},
+      {id:"q23", prompt:"Which regulatory agency would most likely investigate a company for using a fake countdown timer, and on what general grounds?"},
+      {id:"q24", prompt:"Compare a REAL countdown timer (seats genuinely released at zero) to the FAKE one EventSeat used. Discuss the differences in ethics, legality, and consumer impact between the two."}
+    ]
+  },
+  {
+    id:"final", number:10, title:"Final Recommendation", type:"text",
+    subtitle:"Bring the whole case together.",
+    questions:[
+      {id:"q25", prompt:"Identify one limitation of this A/B test experiment."},
+      {id:"q26", prompt:"Identify one additional metric EventSeat should have collected, and explain why it would matter."},
+      {id:"q27", prompt:"Should EventSeat deploy the Timer feature company-wide? Give your final recommendation. Your answer must integrate at least three pieces of evidence: (1) data from this experiment, (2) a consumer behavior concept, and (3) an ethical consideration."}
+    ]
+  },
+  {
+    id:"submission", number:null, title:"Submit Your Assignment", type:"submission",
+    subtitle:"Generate your submission file and upload it to Canvas."
+  }
+];
+
+/* ---------------------------------------------------------------------
+   CONCEPT QUIZ (auto-graded, hidden score, randomized order)
+   Answer key is lightly obfuscated so it is not sitting in plain text.
+--------------------------------------------------------------------- */
+const QUIZ_PACKED = "W3sicSI6IldoaWNoIHByaW5jaXBsZSBvZiBpbmZsdWVuY2UgaXMgbW9zdCBkaXJlY3RseSBhY3RpdmF0ZWQgYnkgYSBjb3VudGRvd24gdGltZXIgZHVyaW5nIGNoZWNrb3V0PyIsIm8iOlsiUmVjaXByb2NpdHkiLCJTY2FyY2l0eSIsIkxpa2luZyIsIkNvbW1pdG1lbnQgYW5kIENvbnNpc3RlbmN5Il0sImMiOjF9LHsicSI6IldoaWNoIEtQSSBjYXB0dXJlcyBib3RoIGNvbnZlcnNpb24gYmVoYXZpb3IgYW5kIHNwZW5kaW5nIGluIGEgc2luZ2xlIG1ldHJpYz8iLCJvIjpbIkNvbnZlcnNpb24gUmF0ZSIsIkF2ZXJhZ2UgT3JkZXIgVmFsdWUiLCJSZXZlbnVlIFBlciBWaXNpdG9yIiwiVGltZSBvbiBTaXRlIl0sImMiOjJ9LHsicSI6IldoaWNoIFUuUy4gZmVkZXJhbCBhZ2VuY3kgcHJpbWFyaWx5IGludmVzdGlnYXRlcyBkZWNlcHRpdmUgY29tbWVyY2lhbCBwcmFjdGljZXM/IiwibyI6WyJGQ0MiLCJGVEMiLCJTRUMiLCJGREEiXSwiYyI6MX0seyJxIjoiQSBzdGF0aXN0aWNhbGx5IHNpZ25pZmljYW50IHJlc3VsdCBhdXRvbWF0aWNhbGx5IGltcGxpZXMgYSBsYXJnZSBvciBpbXBvcnRhbnQgYnVzaW5lc3MgaW1wYWN0LiIsIm8iOlsiVHJ1ZSIsIkZhbHNlIl0sImMiOjF9LHsicSI6IkNvbnN1bWVycyBjYW4gZGlzbGlrZSBhIGRlc2lnbiBlbGVtZW50IGV2ZW4gaWYgaXQgaW5jcmVhc2VzIGNvbnZlcnNpb25zLiIsIm8iOlsiVHJ1ZSIsIkZhbHNlIl0sImMiOjB9LHsicSI6IkluIHRoaXMgZXhwZXJpbWVudCwgd2hpY2ggbWV0cmljIGRlY3JlYXNlZCBmb3IgdGhlIFRpbWVyIGdyb3VwIGNvbXBhcmVkIHRvIENvbnRyb2w/IiwibyI6WyJDb252ZXJzaW9uIFJhdGUiLCJWaXNpdG9ycyIsIkF2ZXJhZ2UgT3JkZXIgVmFsdWUiLCJQdXJjaGFzZXMiXSwiYyI6Mn0seyJxIjoiQSBwLXZhbHVlIHRlbGxzIHlvdSB0aGUgcHJvYmFiaWxpdHkgb2YuLi4iLCJvIjpbIldoZXRoZXIgdGhlIGNvdW50ZG93biB0aW1lciBpcyBhIGdvb2QgYnVzaW5lc3MgZGVjaXNpb24iLCJPYnNlcnZpbmcgYSBkaWZmZXJlbmNlIHRoaXMgbGFyZ2Ugb3IgbGFyZ2VyIGlmIHRoZXJlIGlzIHRydWx5IG5vIGVmZmVjdCIsIkhvdyBtdWNoIGFkZGl0aW9uYWwgcmV2ZW51ZSB0aGUgdGltZXIgd2lsbCBnZW5lcmF0ZSIsIkhvdyBtYW55IHZpc2l0b3JzIHdlcmUgaW5jbHVkZWQgaW4gdGhlIGV4cGVyaW1lbnQiXSwiYyI6MX0seyJxIjoiQSBsb3dlciBwLXZhbHVlIGFsd2F5cyBtZWFucyBhIGJpZ2dlciwgbW9yZSBpbXBvcnRhbnQgZWZmZWN0IHNpemUuIiwibyI6WyJUcnVlIiwiRmFsc2UiXSwiYyI6MX0seyJxIjoiVXNpbmcgdmlzdWFsIHVyZ2VuY3kgY3VlcyB0aGF0IGRvIG5vdCByZWZsZWN0IHJlYWwgc3lzdGVtIGJlaGF2aW9yIGlzIGFuIGV4YW1wbGUgb2Ygd2hpY2ggYnJvYWRlciBkZXNpZ24gY2F0ZWdvcnkgZGlzY3Vzc2VkIGluIGNsYXNzPyIsIm8iOlsiUmVzcG9uc2l2ZSBkZXNpZ24iLCJEZWNlcHRpdmUvZGFyayBwYXR0ZXJuIGRlc2lnbiIsIlNrZXVvbW9ycGhpYyBkZXNpZ24iLCJBY2Nlc3NpYmlsaXR5IGRlc2lnbiJdLCJjIjoxfSx7InEiOiJXaGljaCBtZXRyaWMgaXMgbW9zdCB1c2VmdWwgZm9yIGVzdGltYXRpbmcgYSBjdXN0b21lcidzIGxvbmctdGVybSB2YWx1ZSBiZXlvbmQgYSBzaW5nbGUgdHJhbnNhY3Rpb24/IiwibyI6WyJDb252ZXJzaW9uIFJhdGUiLCJBZGQtT24gUHVyY2hhc2UgUmF0ZSIsIkZ1dHVyZS9MaWZldGltZSBSZXZlbnVlIiwiQXZlcmFnZSBPcmRlciBWYWx1ZSJdLCJjIjoyfSx7InEiOiJVbmRlciBGVEMgZ3VpZGFuY2UsIGEgY291bnRkb3duIHRpbWVyIHVzZWQgaW4gZS1jb21tZXJjZSBjaGVja291dCBzaG91bGQgcmVmbGVjdCBhbiBhY3R1YWwsIGVuZm9yY2VkIGRlYWRsaW5lIHRvIGF2b2lkIGJlaW5nIGNvbnNpZGVyZWQgZGVjZXB0aXZlLiIsIm8iOlsiVHJ1ZSIsIkZhbHNlIl0sImMiOjB9LHsicSI6IldoaWNoIG9mIHRoZSBmb2xsb3dpbmcgYmVzdCBkZXNjcmliZXMgUmV2ZW51ZSBQZXIgVmlzaXRvciAoUlBWKT8iLCJvIjpbIkF2ZXJhZ2UgZG9sbGFycyBzcGVudCBwZXIgY29tcGxldGVkIHB1cmNoYXNlIG9ubHkiLCJUb3RhbCByZXZlbnVlIGRpdmlkZWQgYnkgdG90YWwgdmlzaXRvcnMsIGluY2x1ZGluZyBub24tcHVyY2hhc2VycyIsIlJldmVudWUgY29sbGVjdGVkIG9ubHkgZnJvbSByZXR1cm5pbmcgdmlzaXRvcnMiLCJSZXZlbnVlIGRpdmlkZWQgYnkgbnVtYmVyIG9mIHB1cmNoYXNlcyBvbmx5Il0sImMiOjF9XQ==";
+function unpackQuiz(){
+  try{ return JSON.parse(decodeURIComponent(escape(atob(QUIZ_PACKED)))); }
+  catch(e){ return []; }
+}
+const QUIZ_BANK = unpackQuiz(); // [{q,o:[...],c:correctIndex}]
+
+/* ---------------------------------------------------------------------
+   STATE
+--------------------------------------------------------------------- */
+let state = loadState();
+
+function defaultState(){
+  return {
+    studentName:"",
+    responses:{},          // qid -> text
+    predictions:{},        // metricId -> "control"|"timer"|"none"
+    pvalues:{},             // qid -> string
+    screenshots:{},         // "shared" -> {name, dataUrl}
+    quizOrder:null,          // array of indexes into QUIZ_BANK, shuffled once
+    quizAnswers:{},           // "quiz_<idx>" -> selected option index
+    resultsAck:false,
+    unlockedFlags:null,       // array of booleans, one per section, latched forward
+    lastSaved:null
+  };
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return Object.assign(defaultState(), parsed);
+  }catch(e){ return defaultState(); }
+}
+
+let saveWarned = false;
+function saveState(){
+  state.lastSaved = new Date().toISOString();
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const t = new Date(state.lastSaved);
+    document.getElementById("saveText").textContent = "Saved " + t.toLocaleTimeString();
+  }catch(e){
+    if(!saveWarned){
+      saveWarned = true;
+      showToast("Warning: your browser storage is full. Try removing a large screenshot, or your work may not be saved.");
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------
+   UTILITIES
+--------------------------------------------------------------------- */
+function wordCount(str){
+  if(!str) return 0;
+  const t = str.trim();
+  if(!t) return 0;
+  return t.split(/\s+/).filter(Boolean).length;
+}
+function escapeHtml(s){
+  return (s===undefined||s===null?"":String(s))
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function showToast(msg, ms){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>el.classList.remove("show"), ms||3200);
+}
+function shuffledIndexes(n){
+  const arr = Array.from({length:n}, (_,i)=>i);
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+function cssEscape(s){ return s.replace(/[^a-zA-Z0-9_-]/g,"\\$&"); }
+
+/* ---------------------------------------------------------------------
+   OBFUSCATED VERIFICATION CODE (encode side — decode lives in the
+   separate instructor-decoder.html tool)
+--------------------------------------------------------------------- */
+function encodeVerification(obj){
+  const json = JSON.stringify(obj);
+  let xored = "";
+  for(let i=0;i<json.length;i++){
+    xored += String.fromCharCode(json.charCodeAt(i) ^ VKEY.charCodeAt(i % VKEY.length));
+  }
+  const b64 = btoa(unescape(encodeURIComponent(xored)));
+  const reversed = b64.split("").reverse().join("");
+  const chunks = reversed.match(/.{1,6}/g) || [reversed];
+  return "ESK-" + chunks.join("-");
+}
+
+/* ---------------------------------------------------------------------
+   COMPLETION LOGIC — pure functions of `state`.
+   A text question counts as "answered" once it has any content; there
+   is no minimum word count — students judge how much is needed.
+--------------------------------------------------------------------- */
+function ensureQuizOrder(){
+  if(!state.quizOrder || state.quizOrder.length !== QUIZ_BANK.length){
+    state.quizOrder = shuffledIndexes(QUIZ_BANK.length);
+  }
+}
+
+function sectionProgress(section){
+  // returns {total, completed}
+  if(section.type === "text"){
+    let total = section.questions.length, completed = 0;
+    section.questions.forEach(q=>{
+      if(wordCount(state.responses[q.id]) >= 1) completed++;
+    });
+    return {total, completed};
+  }
+  if(section.type === "predictions"){
+    let total = section.matrix.length + 1, completed = 0;
+    section.matrix.forEach(m=>{ if(state.predictions[m.id]) completed++; });
+    if(wordCount(state.responses[section.essay.id]) >= 1) completed++;
+    return {total, completed};
+  }
+  if(section.type === "results"){
+    return {total:1, completed: state.resultsAck ? 1 : 0};
+  }
+  if(section.type === "statverify"){
+    ensureQuizOrder();
+    let total = section.pvalueQuestions.length + 1 + section.questions.length + QUIZ_BANK.length;
+    let completed = 0;
+    section.pvalueQuestions.forEach(pq=>{
+      if(state.pvalues[pq.id] !== undefined && state.pvalues[pq.id] !== "" && !isNaN(parseFloat(state.pvalues[pq.id]))) completed++;
+    });
+    if(state.screenshots.shared && state.screenshots.shared.dataUrl) completed++;
+    section.questions.forEach(q=>{ if(wordCount(state.responses[q.id]) >= 1) completed++; });
+    state.quizOrder.forEach((_,idx)=>{ if(state.quizAnswers["quiz_"+idx] !== undefined) completed++; });
+    return {total, completed};
+  }
+  if(section.type === "submission"){
+    return {total:1, completed: state.studentName.trim() ? 1 : 0};
+  }
+  return {total:0, completed:0};
+}
+
+function isSectionComplete(section){
+  const p = sectionProgress(section);
+  return p.total > 0 && p.completed >= p.total;
+}
+
+function computeOverallProgress(){
+  let total=0, completed=0;
+  SECTIONS.forEach(s=>{
+    const p = sectionProgress(s);
+    total += p.total; completed += p.completed;
+  });
+  return total ? Math.round((completed/total)*100) : 0;
+}
+
+/* ---------------------------------------------------------------------
+   SEQUENTIAL UNLOCK LATCH
+   Once a section becomes accessible it stays accessible (even if a
+   student later edits an earlier answer while revising) — this avoids
+   sections flickering shut while typing.
+--------------------------------------------------------------------- */
+function ensureUnlockedFlags(){
+  if(!Array.isArray(state.unlockedFlags) || state.unlockedFlags.length !== SECTIONS.length){
+    state.unlockedFlags = SECTIONS.map((_,i)=> i===0);
+  }
+}
+function recomputeUnlocks(){
+  ensureUnlockedFlags();
+  const newlyUnlocked = [];
+  for(let i=0;i<SECTIONS.length-1;i++){
+    if(state.unlockedFlags[i] && isSectionComplete(SECTIONS[i]) && !state.unlockedFlags[i+1]){
+      state.unlockedFlags[i+1] = true;
+      newlyUnlocked.push(i+1);
+    }
+  }
+  return newlyUnlocked;
+}
+
+/* ---------------------------------------------------------------------
+   HIDDEN AUTO-SCORING
+--------------------------------------------------------------------- */
+function computeAutoScore(){
+  ensureQuizOrder();
+  let quizCorrect = 0;
+  state.quizOrder.forEach((bankIdx, idx)=>{
+    const ans = state.quizAnswers["quiz_"+idx];
+    if(ans !== undefined && QUIZ_BANK[bankIdx] && ans === QUIZ_BANK[bankIdx].c) quizCorrect++;
+  });
+  const q9v = parseFloat(state.pvalues.q9);
+  const q10v = parseFloat(state.pvalues.q10);
+  const q9ok = !isNaN(q9v) && q9v >= 0.01 && q9v <= 0.03;
+  const q10ok = !isNaN(q10v) && q10v >= 0.01 && q10v <= 0.03;
+  const autoScore = quizCorrect + (q9ok?1:0) + (q10ok?1:0);
+  const maxAuto = QUIZ_BANK.length + 2;
+  return {quizCorrect, quizTotal:QUIZ_BANK.length, q9ok, q10ok, autoScore, maxAuto};
+}
+
+/* ---------------------------------------------------------------------
+   RENDERING (incremental — sections are built once and updated in
+   place so typing never loses focus or cursor position)
+--------------------------------------------------------------------- */
+const app = document.getElementById("app");
+let sectionEls = []; // [{section, wrap, numEl, pillEl, lockedMsgEl, bodyEl, bodyBuilt}]
+
+function buildAllSections(){
+  app.innerHTML = "";
+  sectionEls = [];
+  SECTIONS.forEach((section)=>{
+    const wrap = document.createElement("div");
+    wrap.className = "section";
+    wrap.id = "sec-" + section.id;
+
+    const head = document.createElement("div");
+    head.className = "section-head";
+    head.innerHTML = `
+      <div class="section-num"></div>
+      <div>
+        <h2>${escapeHtml(section.title)}</h2>
+        <div class="section-sub">${escapeHtml(section.subtitle||"")}</div>
+      </div>
+      <div class="lock-pill"></div>
+    `;
+    wrap.appendChild(head);
+
+    const lockedMsg = document.createElement("div");
+    lockedMsg.className = "locked-msg";
+    lockedMsg.innerHTML = "🔒 Complete the previous section to unlock this one.";
+    wrap.appendChild(lockedMsg);
+
+    app.appendChild(wrap);
+    sectionEls.push({
+      section, wrap,
+      numEl: head.querySelector(".section-num"),
+      pillEl: head.querySelector(".lock-pill"),
+      lockedMsgEl: lockedMsg,
+      bodyEl: null,
+      bodyBuilt: false
+    });
+  });
+}
+
+function ensureBodyBuilt(i){
+  const rec = sectionEls[i];
+  if(!rec || rec.bodyBuilt) return;
+  rec.bodyBuilt = true;
+  rec.lockedMsgEl.style.display = "none";
+  const bodyDiv = document.createElement("div");
+  bodyDiv.className = "section-body";
+  bodyDiv.appendChild(renderSectionBody(rec.section));
+  rec.wrap.appendChild(bodyDiv);
+  rec.bodyEl = bodyDiv;
+}
+
+function updateSectionHeader(i){
+  const rec = sectionEls[i];
+  if(!rec) return;
+  const section = rec.section;
+  const unlocked = !!state.unlockedFlags[i];
+  const complete = unlocked && isSectionComplete(section);
+  rec.wrap.classList.toggle("locked", !unlocked);
+  rec.numEl.textContent = unlocked ? (section.number ? section.number : "✓") : "🔒";
+  rec.pillEl.textContent = !unlocked ? "Locked" : (complete ? "Complete" : "In progress");
+  rec.pillEl.classList.toggle("complete", complete);
+  rec.lockedMsgEl.style.display = unlocked ? "none" : "flex";
+}
+
+function freezePredictionsInputs(){
+  const predIdx = SECTIONS.findIndex(s=>s.id==="predictions");
+  const rec = sectionEls[predIdx];
+  if(!rec || !rec.bodyEl || rec.bodyEl.dataset.frozen) return;
+  rec.bodyEl.dataset.frozen = "1";
+  rec.bodyEl.querySelectorAll("input, textarea").forEach(el=>{ el.disabled = true; });
+  const note = document.createElement("div");
+  note.className = "intro-box";
+  note.style.marginTop = "14px";
+  note.innerHTML = "🔒 <strong>Locked.</strong> Your predictions are now locked because results have been revealed below.";
+  rec.bodyEl.appendChild(note);
+}
+
+function updateSubmissionState(){
+  const subIdx = SECTIONS.findIndex(s=>s.id==="submission");
+  const rec = sectionEls[subIdx];
+  if(!rec || !rec.bodyEl) return;
+  const allDone = SECTIONS.slice(0, SECTIONS.length-1).every(isSectionComplete);
+  const nameOk = state.studentName.trim().length > 0;
+  const nameLi = rec.bodyEl.querySelector(".req-name");
+  const doneLi = rec.bodyEl.querySelector(".req-done");
+  if(nameLi){
+    nameLi.className = "req-name " + (nameOk?"met":"unmet");
+    nameLi.textContent = (nameOk?"✓ ":"✗ ") + "Name entered at the top of the page";
+  }
+  if(doneLi){
+    doneLi.className = "req-done " + (allDone?"met":"unmet");
+    doneLi.textContent = (allDone?"✓ ":"✗ ") + "All previous sections complete";
+  }
+  const btn = rec.bodyEl.querySelector("#exportBtn");
+  if(btn) btn.disabled = !(allDone && nameOk);
+}
+
+/* Called after ANY state mutation. Cheap: never rebuilds a textarea
+   that's currently focused, only toggles classes/text and lazily
+   builds newly-unlocked sections' bodies. */
+function afterChange(){
+  saveState();
+  const newly = recomputeUnlocks();
+  newly.forEach(i=>{
+    ensureBodyBuilt(i);
+    if(sectionEls[i].section.id === "results") freezePredictionsInputs();
+  });
+  for(let i=0;i<SECTIONS.length;i++) updateSectionHeader(i);
+  updateSubmissionState();
+  updateProgressBar();
+}
+
+function currentWorkingIndex(){
+  for(let i=0;i<SECTIONS.length;i++){
+    if(state.unlockedFlags[i] && !isSectionComplete(SECTIONS[i])) return i;
+  }
+  for(let i=SECTIONS.length-1;i>=0;i--){ if(state.unlockedFlags[i]) return i; }
+  return 0;
+}
+
+function updateProgressBar(){
+  const pct = computeOverallProgress();
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("progressText").textContent = "Progress: " + pct + "%";
+  const idx = currentWorkingIndex();
+  const cur = SECTIONS[idx];
+  document.getElementById("progressSub").textContent = cur ? ("Current: " + cur.title) : "";
+}
+
+/* ---------------------------------------------------------------------
+   SECTION BODY BUILDERS
+--------------------------------------------------------------------- */
+function renderSectionBody(section){
+  const frag = document.createElement("div");
+  if(section.intro){
+    const box = document.createElement("div");
+    box.className = "intro-box";
+    box.innerHTML = section.intro;
+    frag.appendChild(box);
+  }
+
+  if(section.type === "text"){
+    section.questions.forEach(q=> frag.appendChild(renderTextQuestion(q)));
+  } else if(section.type === "predictions"){
+    frag.appendChild(renderPredictionMatrix(section));
+    frag.appendChild(renderTextQuestion(section.essay));
+  } else if(section.type === "results"){
+    frag.appendChild(renderResults(section));
+  } else if(section.type === "statverify"){
+    section.pvalueQuestions.forEach(pq=> frag.appendChild(renderPvalueQuestion(pq)));
+    frag.appendChild(renderSharedScreenshot());
+    section.questions.forEach(q=> frag.appendChild(renderTextQuestion(q)));
+    frag.appendChild(renderQuiz(section));
+  } else if(section.type === "submission"){
+    frag.appendChild(renderSubmission(section));
+  }
+
+  return frag;
+}
+
+/* Renders an optional array of link buttons under a question prompt.
+   Non-masked links are normal <a href> anchors. Masked links carry no
+   href (so the URL doesn't show on hover/status-bar) and open via
+   window.open() on click instead — used when the destination URL
+   itself would give away part of the answer. */
+function renderLinksHtml(links){
+  if(!links || !links.length) return "";
+  const items = links.map(l=>{
+    if(l.masked){
+      return `<button type="button" class="calc-link" data-masked-url="${escapeHtml(l.url)}">${escapeHtml(l.label)}</button>`;
+    }
+    return `<a class="calc-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a>`;
+  }).join("");
+  return `<div style="display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px;">${items}</div>`;
+}
+function attachLinkHandlers(container){
+  container.querySelectorAll("button[data-masked-url]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      window.open(btn.getAttribute("data-masked-url"), "_blank", "noopener");
+    });
+  });
+}
+
+function renderTextQuestion(q){
+  const val = state.responses[q.id] || "";
+  const wc = wordCount(val);
+  const wrap = document.createElement("div");
+  wrap.className = "question";
+  wrap.innerHTML = `
+    <label class="qlabel" for="ta-${q.id}">${escapeHtml(q.prompt)}</label>
+    ${renderLinksHtml(q.links)}
+    <textarea id="ta-${q.id}" data-qid="${q.id}" placeholder="Type your response here...">${escapeHtml(val)}</textarea>
+    <div class="wc-row" id="wc-${q.id}">${wc} word${wc===1?"":"s"}</div>
+  `;
+  attachLinkHandlers(wrap);
+  const ta = wrap.querySelector("textarea");
+  const wcEl = wrap.querySelector(`#wc-${cssEscape(q.id)}`);
+  ta.addEventListener("input", ()=>{
+    state.responses[q.id] = ta.value;
+    const nwc = wordCount(ta.value);
+    wcEl.textContent = nwc + " word" + (nwc===1?"":"s");
+    afterChange();
+  });
+  return wrap;
+}
+
+function renderPredictionMatrix(section){
+  const wrap = document.createElement("div");
+  const optLabels = [["control","Control Higher"],["timer","Timer Higher"],["none","No Difference"]];
+  let rows = section.matrix.map(m=>{
+    const cells = optLabels.map(([val])=>{
+      const checked = state.predictions[m.id] === val ? "checked" : "";
+      return `<td><input type="radio" name="pred-${m.id}" value="${val}" ${checked}></td>`;
+    }).join("");
+    return `<tr><td>${escapeHtml(m.label)}</td>${cells}</tr>`;
+  }).join("");
+  wrap.innerHTML = `
+    <table class="matrix-table">
+      <thead><tr><th>Metric</th><th>Control<br>Higher</th><th>Timer<br>Higher</th><th>No<br>Difference</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+  wrap.querySelectorAll("input[type=radio]").forEach(inp=>{
+    inp.addEventListener("change", (e)=>{
+      const name = e.target.name.replace("pred-","");
+      state.predictions[name] = e.target.value;
+      afterChange();
+    });
+  });
+  return wrap;
+}
+
+function renderResults(section){
+  const wrap = document.createElement("div");
+  const c = RESULTS.control, t = RESULTS.timer;
+  wrap.innerHTML = `
+    <table class="results-table">
+      <thead><tr><th>Metric</th><th>Control</th><th>Timer</th></tr></thead>
+      <tbody>
+        <tr><td>Visitors</td><td class="num">${c.visitors.toLocaleString()}</td><td class="num">${t.visitors.toLocaleString()}</td></tr>
+        <tr><td>Purchases</td><td class="num">${c.purchases.toLocaleString()}</td><td class="num">${t.purchases.toLocaleString()}</td></tr>
+        <tr><td>Conversion Rate</td><td class="num">${c.cr}%</td><td class="num">${t.cr}%</td></tr>
+        <tr><td>Add-On Purchases</td><td class="num">${c.addons.toLocaleString()}</td><td class="num">${t.addons.toLocaleString()}</td></tr>
+        <tr><td>Add-On Purchase Rate <span style="font-weight:400;color:var(--muted)">(of purchasers)</span></td><td class="num">${c.addonRate}%</td><td class="num">${t.addonRate}%</td></tr>
+        <tr><td>Average Order Value</td><td class="num">$${c.aov}</td><td class="num">$${t.aov}</td></tr>
+        <tr><td>Revenue Per Visitor</td><td class="num">$${c.rpv}</td><td class="num">$${t.rpv}</td></tr>
+        <tr><td>Future EventSeat Revenue <span style="font-weight:400;color:var(--muted)">(per customer, est.)</span></td><td class="num">$${c.futureRev}</td><td class="num">$${t.futureRev}</td></tr>
+        <tr><td>Time on Site</td><td class="num">${c.timeOnSite} min</td><td class="num">${t.timeOnSite} min</td></tr>
+      </tbody>
+    </table>
+    ${renderBarMetric("Conversion Rate", c.cr, t.cr, "%")}
+    ${renderBarMetric("Average Order Value", c.aov, t.aov, "$")}
+    ${renderBarMetric("Time on Site", c.timeOnSite, t.timeOnSite, " min")}
+    <div class="checkbox-row" style="margin-top:16px;">
+      <input type="checkbox" id="resultsAck" ${state.resultsAck?"checked":""}>
+      <label for="resultsAck">I have reviewed the Control vs. Timer results above and understand the data before moving on to statistical verification.</label>
+    </div>
+  `;
+  wrap.querySelector("#resultsAck").addEventListener("change",(e)=>{
+    state.resultsAck = e.target.checked;
+    afterChange();
+  });
+  return wrap;
+}
+function renderBarMetric(label, cVal, tVal, unit){
+  const max = Math.max(cVal, tVal) * 1.15;
+  const cW = (cVal/max*100).toFixed(1);
+  const tW = (tVal/max*100).toFixed(1);
+  const fmt = (v)=> unit==="$" ? ("$"+v) : (v+unit);
+  return `
+    <div class="bar-metric">
+      <div class="bm-label"><span>${label}</span></div>
+      <div class="bar-row"><span class="bar-tag">Control</span><div class="bar-track"><div class="bar-fill control" style="width:${cW}%"></div></div><span class="bar-val">${fmt(cVal)}</span></div>
+      <div class="bar-row"><span class="bar-tag">Timer</span><div class="bar-track"><div class="bar-fill timer" style="width:${tW}%"></div></div><span class="bar-val">${fmt(tVal)}</span></div>
+    </div>
+  `;
+}
+
+function renderPvalueQuestion(pq){
+  const wrap = document.createElement("div");
+  wrap.className = "question";
+  const val = state.pvalues[pq.id] || "";
+  wrap.innerHTML = `
+    <label class="qlabel">Calculate the p-value for the difference in <strong>${escapeHtml(pq.metric)}</strong> between Control and Timer.</label>
+    <div class="qmeta">${escapeHtml(pq.help)}</div>
+    <a class="calc-link" href="https://abtestguide.com/calc/?ua=100&ub=100&ca=50&cb=60&tail=2" target="_blank" rel="noopener">Open A/B significance calculator ↗</a>
+    <div style="margin-top:12px;">
+      <label class="qmeta" for="pv-${pq.id}">Your calculated p-value:</label>
+      <input type="number" step="any" id="pv-${pq.id}" data-qid="${pq.id}" value="${escapeHtml(val)}" placeholder="e.g., 0.021" style="max-width:180px;">
+    </div>
+  `;
+  const pvInput = wrap.querySelector(`#pv-${pq.id}`);
+  pvInput.addEventListener("input", ()=>{
+    state.pvalues[pq.id] = pvInput.value;
+    afterChange();
+  });
+  return wrap;
+}
+
+function renderSharedScreenshot(){
+  const wrap = document.createElement("div");
+  wrap.className = "question";
+  const shot = state.screenshots.shared;
+  wrap.innerHTML = `
+    <label class="qlabel">Upload one screenshot showing your p-value calculations for both metrics (required).</label>
+    <div class="qmeta">A single screenshot is fine — for example, a spreadsheet with both calculations, or two calculator results captured together in one image.</div>
+    <div class="file-drop ${shot?'has-file':''}" id="drop-shared">
+      <input type="file" accept="image/*" id="file-shared" style="display:none;">
+      <span id="droplabel-shared">${shot ? "✓ Screenshot uploaded — click to replace" : "Click to upload a screenshot (PNG/JPG, under 3 MB)"}</span>
+    </div>
+    <div id="preview-shared"></div>
+  `;
+  const drop = wrap.querySelector("#drop-shared");
+  const dropLabel = wrap.querySelector("#droplabel-shared");
+  const fileInput = wrap.querySelector("#file-shared");
+  drop.addEventListener("click", ()=> fileInput.click());
+  fileInput.addEventListener("change", (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    if(file.size > 3*1024*1024){
+      showToast("That image is larger than 3 MB. Please upload a smaller screenshot.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      state.screenshots.shared = {name:file.name, dataUrl:reader.result};
+      renderPreview();
+      drop.classList.add("has-file");
+      dropLabel.textContent = "✓ Screenshot uploaded — click to replace";
+      afterChange();
+    };
+    reader.readAsDataURL(file);
+  });
+  const previewHolder = wrap.querySelector("#preview-shared");
+  function renderPreview(){
+    const s = state.screenshots.shared;
+    if(!s){ previewHolder.innerHTML = ""; return; }
+    previewHolder.innerHTML = `
+      <div class="file-preview">
+        <img src="${s.dataUrl}" alt="Screenshot preview">
+        <div><div class="fname">${escapeHtml(s.name)}</div><button type="button" class="remove-file" id="removeSharedShot">Remove</button></div>
+      </div>`;
+    previewHolder.querySelector("#removeSharedShot").addEventListener("click", ()=>{
+      delete state.screenshots.shared;
+      previewHolder.innerHTML = "";
+      drop.classList.remove("has-file");
+      dropLabel.textContent = "Click to upload a screenshot (PNG/JPG, under 3 MB)";
+      afterChange();
+    });
+  }
+  renderPreview();
+  return wrap;
+}
+
+function renderQuiz(section){
+  ensureQuizOrder();
+  const wrap = document.createElement("div");
+  wrap.className = "concept-divider";
+  const header = document.createElement("h3");
+  header.textContent = "Concept Check";
+  wrap.appendChild(header);
+  const p = document.createElement("div");
+  p.className = "qmeta";
+  p.style.marginBottom = "10px";
+  p.textContent = "Answer all questions below. This section is scored automatically.";
+  wrap.appendChild(p);
+
+  state.quizOrder.forEach((bankIdx, idx)=>{
+    const item = QUIZ_BANK[bankIdx];
+    if(!item) return;
+    const qwrap = document.createElement("div");
+    qwrap.className = "quiz-q";
+    const name = "quiz_"+idx;
+    const opts = item.o.map((optText, oi)=>{
+      const checked = state.quizAnswers[name] === oi ? "checked" : "";
+      return `<label class="quiz-opt"><input type="radio" name="${name}" value="${oi}" ${checked}> ${escapeHtml(optText)}</label>`;
+    }).join("");
+    qwrap.innerHTML = `<div class="qn">${idx+1}. ${escapeHtml(item.q)}</div>${opts}`;
+    qwrap.querySelectorAll("input[type=radio]").forEach(inp=>{
+      inp.addEventListener("change",(e)=>{
+        state.quizAnswers[name] = parseInt(e.target.value,10);
+        afterChange();
+      });
+    });
+    wrap.appendChild(qwrap);
+  });
+  return wrap;
+}
+
+function renderSubmission(){
+  const wrap = document.createElement("div");
+  const allDone = SECTIONS.slice(0, SECTIONS.length-1).every(isSectionComplete);
+  const nameOk = state.studentName.trim().length > 0;
+  wrap.innerHTML = `
+    <div class="intro-box blue">
+      When you click "Generate Submission File," this page will produce a standalone HTML file containing all of your responses, your prediction matrix, your concept-check answers, your uploaded screenshot, your word counts, and an instructor verification code. Download that file and upload it to Canvas.
+    </div>
+    <div class="req-checklist">
+      <strong>Before you can submit:</strong>
+      <ul>
+        <li class="req-name ${nameOk?'met':'unmet'}">${nameOk?'✓ ':'✗ '}Name entered at the top of the page</li>
+        <li class="req-done ${allDone?'met':'unmet'}">${allDone?'✓ ':'✗ '}All previous sections complete</li>
+      </ul>
+    </div>
+    <button class="btn gold" id="exportBtn" ${(!allDone||!nameOk)?"disabled":""}>⬇ Generate Submission File</button>
+    <div id="exportStatus" style="margin-top:10px; font-size:13px; color:var(--muted);"></div>
+  `;
+  wrap.querySelector("#exportBtn").addEventListener("click", generateSubmission);
+  return wrap;
+}
+
+/* ---------------------------------------------------------------------
+   SUBMISSION EXPORT
+--------------------------------------------------------------------- */
+function buildSubmissionHtml(){
+  const scoreInfo = computeAutoScore();
+  const verification = encodeVerification({
+    v:1,
+    as: scoreInfo.autoScore,
+    max: scoreInfo.maxAuto,
+    mc: scoreInfo.quizCorrect,
+    mcT: scoreInfo.quizTotal,
+    q9: scoreInfo.q9ok ? 1 : 0,
+    q10: scoreInfo.q10ok ? 1 : 0,
+    ts: new Date().toISOString()
+  });
+
+  let sectionsHtml = "";
+
+  SECTIONS.forEach(section=>{
+    if(section.type==="text"){
+      sectionsHtml += `<h2>Section ${section.number}: ${escapeHtml(section.title)}</h2>`;
+      section.questions.forEach(q=>{
+        const val = state.responses[q.id] || "";
+        sectionsHtml += `<div class="ex-q"><div class="ex-prompt">${escapeHtml(q.prompt)}</div>
+          <div class="ex-meta">Word count: ${wordCount(val)}</div>
+          <div class="ex-ans">${escapeHtml(val).replace(/\n/g,"<br>")}</div></div>`;
+      });
+    } else if(section.type==="predictions"){
+      sectionsHtml += `<h2>Section ${section.number}: ${escapeHtml(section.title)}</h2><table class="ex-table"><tr><th>Metric</th><th>Prediction</th></tr>`;
+      section.matrix.forEach(m=>{
+        const labelMap = {control:"Control Higher", timer:"Timer Higher", none:"No Difference"};
+        sectionsHtml += `<tr><td>${escapeHtml(m.label)}</td><td>${labelMap[state.predictions[m.id]] || "(no answer)"}</td></tr>`;
+      });
+      sectionsHtml += `</table>`;
+      const val = state.responses[section.essay.id] || "";
+      sectionsHtml += `<div class="ex-q"><div class="ex-prompt">${escapeHtml(section.essay.prompt)}</div>
+        <div class="ex-meta">Word count: ${wordCount(val)}</div>
+        <div class="ex-ans">${escapeHtml(val).replace(/\n/g,"<br>")}</div></div>`;
+    } else if(section.type==="results"){
+      sectionsHtml += `<h2>Section ${section.number}: ${escapeHtml(section.title)}</h2>
+        <div class="ex-meta">Results reviewed and acknowledged: ${state.resultsAck ? "Yes" : "No"}</div>`;
+    } else if(section.type==="statverify"){
+      sectionsHtml += `<h2>Section ${section.number}: ${escapeHtml(section.title)}</h2>`;
+      section.pvalueQuestions.forEach(pq=>{
+        sectionsHtml += `<div class="ex-q"><div class="ex-prompt">P-value for ${escapeHtml(pq.metric)}</div>
+          <div class="ex-ans">Entered p-value: ${escapeHtml(state.pvalues[pq.id]||"(none)")}</div>
+        </div>`;
+      });
+      const sharedShot = state.screenshots.shared;
+      sectionsHtml += `<div class="ex-q"><div class="ex-prompt">Screenshot of p-value calculations</div>
+        <div class="ex-meta">${sharedShot ? escapeHtml(sharedShot.name) : "(none uploaded)"}</div>
+        ${sharedShot ? `<img class="ex-shot" src="${sharedShot.dataUrl}" alt="${escapeHtml(sharedShot.name)}">` : ""}
+      </div>`;
+      section.questions.forEach(q=>{
+        const val = state.responses[q.id] || "";
+        sectionsHtml += `<div class="ex-q"><div class="ex-prompt">${escapeHtml(q.prompt)}</div>
+          <div class="ex-meta">Word count: ${wordCount(val)}</div>
+          <div class="ex-ans">${escapeHtml(val).replace(/\n/g,"<br>")}</div></div>`;
+      });
+      sectionsHtml += `<h3>Concept Check Answers</h3><table class="ex-table"><tr><th>#</th><th>Question</th><th>Student Answer</th></tr>`;
+      ensureQuizOrder();
+      state.quizOrder.forEach((bankIdx, idx)=>{
+        const item = QUIZ_BANK[bankIdx];
+        const ans = state.quizAnswers["quiz_"+idx];
+        const ansText = (ans!==undefined && item.o[ans]!==undefined) ? item.o[ans] : "(no answer)";
+        sectionsHtml += `<tr><td>${idx+1}</td><td>${escapeHtml(item.q)}</td><td>${escapeHtml(ansText)}</td></tr>`;
+      });
+      sectionsHtml += `</table>`;
+    }
+  });
+
+  const now = new Date();
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>EventSeat A/B Test Submission — ${escapeHtml(state.studentName)}</title>
+<style>
+  body{font-family:"Segoe UI",Arial,sans-serif;max-width:820px;margin:0 auto;padding:30px 20px;color:#1c2321;line-height:1.55;}
+  h1{color:#154734;} h2{color:#154734;border-bottom:2px solid #FFB81C;padding-bottom:4px;margin-top:34px;}
+  h3{color:#154734;margin-top:20px;}
+  .ex-q{margin:16px 0; padding:12px 14px; background:#f7f9f7; border:1px solid #dde3df; border-radius:8px;}
+  .ex-prompt{font-weight:700; margin-bottom:6px;}
+  .ex-meta{font-size:12.5px; color:#5a6763; margin-bottom:6px;}
+  .ex-ans{white-space:pre-wrap;}
+  .ex-shot{max-width:100%; margin-top:8px; border:1px solid #dde3df; border-radius:6px;}
+  .ex-table{width:100%; border-collapse:collapse; margin:10px 0;}
+  .ex-table th,.ex-table td{border:1px solid #dde3df; padding:6px 8px; font-size:13px; text-align:left;}
+  .ex-table th{background:#e7efe9;}
+  .header-block{background:#154734; color:#fff; padding:20px; border-radius:10px; margin-bottom:20px;}
+  .header-block .sub{color:#dcefe1; font-size:13px; margin-top:4px;}
+  .verify-block{margin-top:40px; padding:16px; background:#fbf6e8; border:1px solid #f0e0ac; border-radius:8px; font-family:monospace; font-size:13px; word-break:break-all;}
+  .verify-block .lbl{font-family:"Segoe UI",Arial,sans-serif; font-weight:700; margin-bottom:6px;}
+</style></head>
+<body>
+  <div class="header-block">
+    <h1 style="color:#fff;margin:0;">EventSeat A/B Test — Project 2 Submission</h1>
+    <div class="sub">Student: ${escapeHtml(state.studentName)} &nbsp;|&nbsp; Submitted: ${now.toLocaleString()}</div>
+  </div>
+  ${sectionsHtml}
+  <div class="verify-block">
+    <div class="lbl">Instructor Verification Code (for grading — not human-readable):</div>
+    ${verification}
+  </div>
+</body></html>`;
+}
+
+function generateSubmission(){
+  const html = buildSubmissionHtml();
+  const blob = new Blob([html], {type:"text/html"});
+  const url = URL.createObjectURL(blob);
+  const safeName = (state.studentName.trim()||"student").replace(/[^a-z0-9]+/gi,"_");
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `EventSeat_ABTest_Submission_${safeName}.html`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+  const statusEl = document.getElementById("exportStatus");
+  if(statusEl) statusEl.textContent = "✓ Submission file downloaded. Upload it to the Canvas assignment.";
+  showToast("Submission file generated — upload it to Canvas.");
+}
+
+/* ---------------------------------------------------------------------
+   INIT
+--------------------------------------------------------------------- */
+function init(){
+  const nameInput = document.getElementById("studentName");
+  nameInput.value = state.studentName || "";
+  nameInput.addEventListener("input", ()=>{
+    state.studentName = nameInput.value;
+    afterChange();
+  });
+  if(state.lastSaved){
+    document.getElementById("saveText").textContent = "Saved " + new Date(state.lastSaved).toLocaleTimeString();
+  }
+
+  ensureQuizOrder();
+  ensureUnlockedFlags();
+  buildAllSections();
+
+  // Bootstrap the unlock latch from any restored responses (handles page reload mid-assignment).
+  recomputeUnlocks();
+  for(let i=0;i<SECTIONS.length;i++){
+    if(state.unlockedFlags[i]) ensureBodyBuilt(i);
+  }
+  const resultsIdx = SECTIONS.findIndex(s=>s.id==="results");
+  if(state.unlockedFlags[resultsIdx]) freezePredictionsInputs();
+  for(let i=0;i<SECTIONS.length;i++) updateSectionHeader(i);
+  updateSubmissionState();
+  updateProgressBar();
+  saveState();
+}
+
+document.addEventListener("DOMContentLoaded", init);
+
+})();
+</script>
+</body>
+</html>
