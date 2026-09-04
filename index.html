@@ -170,6 +170,13 @@
   .checkbox-row{display:flex; align-items:flex-start; gap:10px; font-size:14px; padding:12px 14px; background:var(--green-light); border-radius:8px;}
   .checkbox-row input{margin-top:3px; width:16px; height:16px; flex-shrink:0;}
 
+  .ai-block{border:1px solid #cfe0d6; border-radius:8px; padding:14px 16px; background:#f3f9f5; margin:6px 0 22px;}
+  .ai-block h3{font-size:15px; margin:0 0 6px;}
+  .ai-buttons{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0;}
+  .ai-steps{font-size:12px; color:var(--muted); line-height:1.5; margin-top:2px;}
+  .ai-preview-wrap{margin-top:12px;}
+  .ai-preview{width:100%; font-family:"SFMono-Regular",Consolas,monospace; font-size:11.5px; padding:9px; border:1px solid var(--line); border-radius:6px; background:#fff; resize:vertical; color:var(--ink);}
+
   .btn{
     display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:8px;
     border:none; font-size:14px; font-weight:600; cursor:pointer; background:var(--green); color:#fff;
@@ -180,6 +187,7 @@
   .btn.gold{background:var(--gold); color:var(--green-dark);}
   .btn.gold:hover:not(:disabled){background:var(--gold-dark);}
   .btn.ghost{background:transparent; color:var(--green); border:1px solid var(--green);}
+  .btn.sm{padding:8px 14px; font-size:12.5px;}
 
   .req-checklist{font-size:12px; color:var(--muted); margin:14px 0; padding:12px 14px; background:#fafbfa; border:1px solid var(--line); border-radius:8px;}
   .req-checklist ul{margin:6px 0 0; padding-left:18px;}
@@ -190,6 +198,38 @@
 
   .concept-divider{border-top:2px dashed var(--line); margin:26px 0 18px; padding-top:18px;}
   .concept-divider h3{font-size:15px; color:var(--green-dark);}
+
+  /* ---- Scenario hero mockup ---- */
+  .scenario-hero{margin:22px auto 6px;}
+  .scenario-hero h2{color:var(--green-dark); font-size:22px; margin:0 0 12px;}
+  .scenario-lede{font-size:15px; line-height:1.55; color:#2a332e; margin:0 0 14px; max-width:760px;}
+  .scenario-lede strong{color:var(--green-dark);}
+  .mock-browser{max-width:520px; margin:20px auto; border-radius:10px; overflow:hidden; box-shadow:0 8px 28px rgba(0,0,0,.28); border:1px solid #2a2f38;}
+  .mock-browser-bar{background:#1c2128; padding:9px 12px; display:flex; align-items:center; gap:8px;}
+  .mock-dot{width:10px; height:10px; border-radius:50%; display:inline-block;}
+  .mock-dot.red{background:#ff5f56;}
+  .mock-dot.yellow{background:#ffbd2e;}
+  .mock-dot.green{background:#27c93f;}
+  .mock-url{margin-left:10px; background:#12151a; color:#8b98a5; font-size:12px; padding:5px 12px; border-radius:6px; flex:1; font-family:monospace;}
+  .mock-page{background:#12151a; color:#e8ecef; padding:0 0 18px; font-family:"Segoe UI",Arial,sans-serif;}
+  .mock-nav{display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid #232a33;}
+  .mock-logo{font-weight:800; font-size:15px; color:#21c1a3; letter-spacing:.3px;}
+  .mock-nav-icons{color:#4d5b68; font-size:13px;}
+  .mock-hero-img{position:relative; height:96px; margin:14px 16px 0; border-radius:8px; overflow:hidden; background:linear-gradient(120deg,#3a2b6b,#7b2ff7,#ff6a3d);}
+  .mock-hero-img::after{content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.18) 1.5px, transparent 1.5px); background-size:14px 14px; opacity:.5;}
+  .mock-event-title{padding:12px 16px 0;}
+  .mock-event-title .ename{display:block; font-weight:700; font-size:15px; color:#f2f5f7;}
+  .mock-event-title .edetails{display:block; font-size:12px; color:#8b98a5; margin-top:3px;}
+  .mock-body{padding:12px 16px 0;}
+  .mock-seat-line{display:flex; justify-content:space-between; font-size:12.5px; color:#c4ccd3; padding:4px 0; border-bottom:1px dashed #232a33;}
+  .mock-seat-line .lbl{color:#8b98a5;}
+  .mock-timer-banner{margin:14px 16px 0; background:linear-gradient(90deg,#ff5630,#ff8a00); border-radius:8px; padding:10px 14px; display:flex; align-items:center; gap:9px; box-shadow:0 3px 10px rgba(255,86,48,.35);}
+  .mock-timer-banner .clock-icon{font-size:16px;}
+  .mock-timer-banner .timer-text{font-size:12.5px; font-weight:600; color:#fff;}
+  .mock-timer-banner .timer-count{font-variant-numeric:tabular-nums; font-weight:800; font-size:14px; color:#fff; margin-left:auto; letter-spacing:.5px;}
+  .mock-cta{display:block; width:calc(100% - 32px); margin:14px 16px 0; background:#21c1a3; color:#0d2f21; border:none; border-radius:8px; padding:11px; font-weight:700; font-size:13.5px; text-align:center; cursor:default;}
+  .mock-caption{text-align:center; font-size:12px; color:var(--muted); margin-top:10px; font-style:italic;}
+  @media (max-width:600px){ .mock-browser{max-width:100%;} }
 
   @media (max-width:600px){
     .brand-title h1{font-size:16.5px;}
@@ -233,6 +273,42 @@
   </div>
 </header>
 
+<div class="container scenario-hero">
+  <h2>The Scenario</h2>
+  <p class="scenario-lede">Imagine <strong>EventSeat</strong>, a ticket marketplace competing with Ticketmaster and StubHub. While buying concert or sports game tickets online, a customer selects their seats and sees a message — <strong>&ldquo;Your seats are reserved for 5 minutes&rdquo;</strong> — next to a live, ticking countdown timer, similar to what you might see on StubHub, Ticketmaster, or a hotel booking site. EventSeat recently ran an A/B test: half of visitors saw this timer at checkout, and half did not.</p>
+  <p class="scenario-lede">Here's the twist you should know going in, but the customers in this scenario do not: <strong>the countdown timer is fake.</strong> When it hits zero, nothing actually happens — the seats are not released, and checkout still works exactly the same. The mockup below illustrates roughly what a customer sees (this is a simulated screen for this assignment, not a real EventSeat interface).</p>
+  <p class="scenario-lede"><strong>Note on AI use.</strong> You should use AI for the questions that include the AI prompts or links, but other components of this assignment should be answered without AI assistance. If you see any unfamiliar terms or need to learn more about a particular concept, you can review your notes and lecture slides, or you can ask AI to help you learn and understand those terms.</strong></p>
+  <div class="mock-browser">
+    <div class="mock-browser-bar">
+      <span class="mock-dot red"></span><span class="mock-dot yellow"></span><span class="mock-dot green"></span>
+      <span class="mock-url">🔒 eventseat.com/checkout</span>
+    </div>
+    <div class="mock-page">
+      <div class="mock-nav">
+        <span class="mock-logo">EventSeat</span>
+        <span class="mock-nav-icons">🔍 &nbsp; 🛒 &nbsp; 👤</span>
+      </div>
+      <div class="mock-hero-img"></div>
+      <div class="mock-event-title">
+        <span class="ename">Wildflower Music Festival — Main Stage</span>
+        <span class="edetails">Sat, Oct 3 · 7:00 PM · Riverside Amphitheater</span>
+      </div>
+      <div class="mock-body">
+        <div class="mock-seat-line"><span class="lbl">Section 114, Row F, Seats 12–13</span><span>$248.00</span></div>
+        <div class="mock-seat-line"><span class="lbl">Service fees</span><span>$41.60</span></div>
+        <div class="mock-seat-line"><span class="lbl">Order total</span><span>$289.60</span></div>
+      </div>
+      <div class="mock-timer-banner" id="mockTimerBanner">
+        <span class="clock-icon">⏱️</span>
+        <span class="timer-text" id="mockTimerText">Your seats are reserved for:</span>
+        <span class="timer-count" id="mockTimerCount">5:00</span>
+      </div>
+      <div class="mock-cta">Continue to Payment</div>
+    </div>
+  </div>
+  <p class="mock-caption">Mockup for illustration only — not an actual EventSeat interface.</p>
+</div>
+
 <main class="container" id="app"></main>
 
 <footer class="pagefoot">
@@ -250,7 +326,7 @@
 (function(){
 "use strict";
 
-const STORAGE_KEY = "eventseat_abtest_state_v2";
+const STORAGE_KEY = "eventseat_abtest_state_v4";
 const VKEY = "EVENTSEAT-AB-2026-KEY"; // shared obfuscation key (also used by instructor-decoder.html)
 
 /* ---------------------------------------------------------------------
@@ -270,19 +346,44 @@ const SECTIONS = [
   {
     id:"consumer", number:1, title:"Consumer Perspective", type:"text",
     subtitle:"You have not seen any results yet.",
-    intro:"Imagine EventSeat, a ticket marketplace competing with Ticketmaster and StubHub. While buying concert or sports game tickets, you select your seats and see a message: <strong>\"Your seats are reserved for 5 minutes\"</strong> with a live countdown timer. Answer the questions below based on your own reaction as a consumer &mdash; before you see any company data.",
+    intro:"Based on the scenario illustrated above, answer the questions below based on your own reaction as a consumer &mdash; before you see any company data.",
     questions:[
       {id:"q1", prompt:"Imagine you are purchasing concert or sports game tickets and encounter the countdown timer described above. What thoughts would go through your mind as you watch it count down?"},
       {id:"q2", prompt:"Would the countdown timer make you more likely or less likely to complete your purchase? More or less likely to shop around and compare prices with alternatives like StubHub? Explain why, drawing on your own reasoning as a consumer."},
-      {id:"q3", prompt:"Would the countdown timer make you spend more money or less money during checkout (for example, on upgraded seats or add-ons)? Explain why."}
-    ]
+      {id:"q3", prompt:"Would the countdown timer make you spend more money or less money during checkout (for example, on upgraded seats or add-ons)? Explain why."},
+      {id:"q3b", prompt:"After your AI conversation above: in 2–3 sentences, what did it confirm or change about your thinking?"}
+    ],
+    aiTask:{
+      afterId:"q3",
+      heading:"💬 Talk it through with AI",
+      description:"You've just written down your own hypothesis. Now pressure-test it with an AI assistant — have it argue the other side, and ask what research says about how these tactics actually perform online.",
+      buildPrompt: ()=>{
+        const q2 = (state.responses.q2||"").trim() || "(I haven't answered this yet)";
+        const q3 = (state.responses.q3||"").trim() || "(I haven't answered this yet)";
+        return [
+          "I'm a student in a Consumer Behavior class analyzing a case about EventSeat, a fictional ticket marketplace (like Ticketmaster or StubHub). When customers select their seats, they see a countdown timer that says \"Your seats are reserved for 5 minutes.\" The timer is FAKE — when it hits zero, nothing actually happens and checkout still works. I don't know any experiment results yet; I'm just reasoning through it myself first.",
+          "",
+          "Here is my hypothesis about how this timer would affect ME as a consumer:",
+          "- More/less likely to buy, and more/less likely to shop around and compare prices with an alternative like StubHub: " + q2,
+          "- More/less money spent at checkout: " + q3,
+          "",
+          "Please help me pressure-test this hypothesis:",
+          "1. Argue the OTHER side of my hypothesis as strongly as you reasonably can — what's the best case that I have it backwards?",
+          "2. Even if the timer increases the immediate purchase decision, could it also reduce how long I spend on the site or how many add-ons I buy? Walk me through the mechanism.",
+          "3. In plain language, what does marketing research generally find about time-scarcity / urgency countdown timers in ONLINE retail specifically (as opposed to in-person stores)? Is the effect usually straightforwardly positive, or more complicated than that?",
+          "4. Based on this discussion, would you revise my hypothesis at all?",
+          "",
+          "Let's go back and forth — ask me follow-up questions if anything is unclear."
+        ].join("\n");
+      }
+    }
   },
   {
     id:"influence", number:2, title:"Principles of Influence", type:"text",
-    subtitle:"Still no results. This section is graded manually — there is no answer key.",
+    subtitle:"Still no results. This section will be graded manually.",
     intro:"These questions are intentionally specific to material covered in <strong>our</strong> lecture on principles of influence. Generic outside sources will not fully answer them.",
     questions:[
-      {id:"q4", prompt:"Which of Cialdini's principles of influence is most relevant to the countdown timer? Explain why, referencing the definition of the principle."},
+      {id:"q4", prompt:"Which of Cialdini's principles of influence is most relevant to the EventSeat timer tactic? Explain why, referencing the definition of the principle."},
       {id:"q5", prompt:"Give one example we discussed in our Principles of Influence lecture (not the countdown timer itself) that illustrates the same principle you identified above. Describe the example and explain how it demonstrates that principle."}
     ]
   },
@@ -314,7 +415,35 @@ const SECTIONS = [
       {id:"futureRev", label:"Future EventSeat Revenue"},
       {id:"timeOnSite", label:"Time on Site"}
     ],
-    essay:{id:"q8", prompt:"Explain the reasoning behind your predictions above. Why do you expect the pattern you selected for at least two or three of the metrics?"}
+    essay:{id:"q8", prompt:"After discussing your predictions with AI (below): summarize your final reasoning. What did the conversation confirm or change about your thinking? If relevant, briefly mention what the research evidence suggests. (Optional: paste a link to your AI conversation if your tool supports shareable links.)"},
+    aiTask:{
+      heading:"💬 Talk it through with AI",
+      description:"Now that you've predicted, use an AI assistant to deepen your understanding of these metrics, pressure-test your predictions, and learn what the research literature says.",
+      buildPrompt: ()=>{
+        const predSection = SECTIONS.find(s=>s.id==="predictions");
+        const labelMap = {control:"Control (normal checkout) higher", timer:"Timer (fake countdown) higher", none:"No real difference"};
+        const metricLines = predSection.matrix.map(m=>{
+          const val = state.predictions[m.id];
+          return "- " + m.label + ": " + (val ? labelMap[val] : "(not predicted yet)");
+        }).join("\n");
+        return [
+          "I'm a student in a Consumer Behavior class analyzing an A/B test case. EventSeat (a fictional ticket marketplace) tested a FAKE countdown timer during checkout (\"Your seats are reserved for 5 minutes\" — not real, checkout still works after it hits zero) against a normal checkout with no timer.",
+          "",
+          "The metrics being compared are: Conversion Rate (% of visitors who purchase), Add-On Purchase Rate, Average Order Value (AOV — average $ per completed purchase), Revenue Per Visitor (RPV — total revenue divided by ALL visitors, including non-purchasers), Future EventSeat Revenue (an estimate of long-term customer value), and Time on Site.",
+          "",
+          "Before seeing any results, here is what I predicted for each metric:",
+          metricLines,
+          "",
+          "Please help me understand these concepts and pressure-test my thinking:",
+          "1. Explain AOV and RPV in plain language, and why RPV is often considered a more complete measure of an A/B test's business impact than Conversion Rate or AOV alone.",
+          "2. Quiz me — ask me to explain the difference between AOV and RPV back to you in my own words, and tell me if I've got it right.",
+          "3. Push back on my predictions above wherever you think I might be wrong, and explain why.",
+          "4. What does marketing research generally find about how time-scarcity / urgency countdown timers affect online purchase behavior? (One relevant study, if you're familiar with it or want to reason about it: Hmurovic, Lamberton & Goldsmith, \"Examining the Efficacy of Time Scarcity Marketing Promotions in Online Retail,\" Journal of Marketing, 2023 — I'd love a brief, plain-language summary of what research like this generally finds.)",
+          "",
+          "Let's have a real back-and-forth — ask me follow-up questions."
+        ].join("\n");
+      }
+    }
   },
   {
     id:"results", number:5, title:"Results", type:"results",
@@ -356,17 +485,43 @@ const SECTIONS = [
     ]
   },
   {
-    id:"ethics", number:9, title:"Ethics and Public Policy", type:"text",
+    id:"ethics", number:9, title:"Ethics and Public Policy", type:"ethics",
     subtitle:"Consider the legal and ethical dimensions of the timer.",
-    questions:[
-      {id:"q21", prompt:"Is the countdown timer used in this experiment deceptive? Why or why not?"},
-      {id:"q22", prompt:"In general, at what point does a countdown timer (real or fake) cross the line from persuasive design into legally or ethically deceptive design?"},
-      {id:"q23", prompt:"Which regulatory agency would most likely investigate a company for using a fake countdown timer, and on what general grounds?"},
-      {id:"q24", prompt:"Compare a REAL countdown timer (seats genuinely released at zero) to the FAKE one EventSeat used. Discuss the differences in ethics, legality, and consumer impact between the two."}
-    ]
+    intro:"Two quick concept-check questions first (auto-scored), then one open-ended comparison question.",
+    essay:{id:"q24", prompt:"Compare a REAL countdown timer (seats genuinely released at zero) to the FAKE one EventSeat used. Discuss the differences in ethics, legality, and consumer impact between the two."}
   },
   {
-    id:"final", number:10, title:"Final Recommendation", type:"text",
+    id:"redesign", number:10, title:"Redesign the Timer", type:"redesign",
+    subtitle:"Can you keep the conversion lift without the costs you identified?",
+    intro:"Sections 7&ndash;9 identified real costs of the Timer: lower AOV, fewer add-on purchases, less time on site, lower estimated future revenue, and ethical/legal risk. Your task now is to design something better.",
+    ownIdea:{id:"q28", prompt:"Propose ONE specific redesign of EventSeat's checkout urgency messaging that you think could capture the Timer's conversion-rate benefit without those costs. Be specific &mdash; this could mean removing the timer, shortening or lengthening it, changing its visual design or wording, or replacing it with a completely different urgency/scarcity mechanic (e.g., \"12 people are viewing this event right now,\" \"Only 3 seats left in this section,\" a REAL enforced timer, or something else entirely). Describe your idea and explain why you think it would perform better."},
+    aiTask:{
+      heading:"💬 Brainstorm with AI",
+      description:"Take your idea to AI and have it brainstorm alternatives with pros and cons — you'll compare its ideas to yours before settling on a final design.",
+      buildPrompt: ()=>{
+        const own = (state.responses.q28||"").trim() || "(I haven't written my idea down yet)";
+        return [
+          "I'm a student in a Consumer Behavior class working on a checkout-redesign exercise. Scenario: EventSeat (a fictional ticket marketplace) ran an A/B test with a FAKE countdown timer (\"Your seats are reserved for 5 minutes\" — not real, checkout still works after it hits zero) at checkout. The timer increased Conversion Rate, but it also DECREASED Add-On Purchase Rate, Average Order Value, Time on Site, and estimated Future Revenue per customer — likely because it made people feel rushed and less trusting.",
+          "",
+          "My task: redesign the checkout experience so it could capture the Timer's conversion-rate benefit WITHOUT those costs. This could mean removing the timer, changing its length or design, or replacing it with a different urgency/scarcity mechanic entirely.",
+          "",
+          "Here's my own idea so far: " + own,
+          "",
+          "Please brainstorm 3 different alternative approaches (these can build on my idea or be completely different). For EACH of the 3, give me:",
+          "1. A one-sentence description of the idea.",
+          "2. 2-3 pros, specifically in terms of Conversion Rate, AOV, Add-On Purchase Rate, Revenue Per Visitor, Time on Site, and/or ethical or legal risk (deceptive design, FTC exposure).",
+          "3. 2-3 cons, using those same categories.",
+          "",
+          "After that, tell me which of the 3 options (or my original idea) you'd recommend, and why."
+        ].join("\n");
+      }
+    },
+    finalIdea:{id:"q29", prompt:"After brainstorming with AI: describe your FINAL redesign idea in 2–4 sentences (this can be your original idea, one of AI's three options, or a hybrid). This is the idea you'll turn into a visual mockup below."},
+    v0Intro:"<strong>Turn your idea into a mockup with v0.app</strong> (a free AI website-design tool by Vercel). Open <a href=\"https://v0.app\" target=\"_blank\" rel=\"noopener\">v0.app ↗</a> and sign in (free, no credit card).<br><br><strong>If you're modifying the existing timer</strong> (different length, wording, or design, but still a timer-like element): take a screenshot of the EventSeat mockup at the very top of this assignment, upload it to v0.app, and prompt it with your final idea &mdash; for example: <em>\"Redesign this checkout urgency banner based on this idea: [paste your final idea]. Keep the rest of the layout similar.\"</em><br><br><strong>If you're replacing the timer with something completely different</strong> (e.g., no urgency element, or a different scarcity mechanic): no screenshot needed &mdash; just prompt v0.app directly, e.g., <em>\"Design a ticket checkout confirmation page for a marketplace called EventSeat. Replace any countdown timer with: [paste your final idea]. Make it a clean, modern, standalone page.\"</em><br><br>Once you're happy with the result, use v0.app's Share/Publish option to get a link, and take a screenshot of the final design for the fields below.",
+    linkField:{key:"redesignLink", label:"Link to your v0.app design (paste the shareable link)", placeholder:"https://v0.app/..."}
+  },
+  {
+    id:"final", number:11, title:"Final Recommendation", type:"text",
     subtitle:"Bring the whole case together.",
     questions:[
       {id:"q25", prompt:"Identify one limitation of this A/B test experiment."},
@@ -384,12 +539,14 @@ const SECTIONS = [
    CONCEPT QUIZ (auto-graded, hidden score, randomized order)
    Answer key is lightly obfuscated so it is not sitting in plain text.
 --------------------------------------------------------------------- */
-const QUIZ_PACKED = "W3sicSI6IldoaWNoIHByaW5jaXBsZSBvZiBpbmZsdWVuY2UgaXMgbW9zdCBkaXJlY3RseSBhY3RpdmF0ZWQgYnkgYSBjb3VudGRvd24gdGltZXIgZHVyaW5nIGNoZWNrb3V0PyIsIm8iOlsiUmVjaXByb2NpdHkiLCJTY2FyY2l0eSIsIkxpa2luZyIsIkNvbW1pdG1lbnQgYW5kIENvbnNpc3RlbmN5Il0sImMiOjF9LHsicSI6IldoaWNoIEtQSSBjYXB0dXJlcyBib3RoIGNvbnZlcnNpb24gYmVoYXZpb3IgYW5kIHNwZW5kaW5nIGluIGEgc2luZ2xlIG1ldHJpYz8iLCJvIjpbIkNvbnZlcnNpb24gUmF0ZSIsIkF2ZXJhZ2UgT3JkZXIgVmFsdWUiLCJSZXZlbnVlIFBlciBWaXNpdG9yIiwiVGltZSBvbiBTaXRlIl0sImMiOjJ9LHsicSI6IldoaWNoIFUuUy4gZmVkZXJhbCBhZ2VuY3kgcHJpbWFyaWx5IGludmVzdGlnYXRlcyBkZWNlcHRpdmUgY29tbWVyY2lhbCBwcmFjdGljZXM/IiwibyI6WyJGQ0MiLCJGVEMiLCJTRUMiLCJGREEiXSwiYyI6MX0seyJxIjoiQSBzdGF0aXN0aWNhbGx5IHNpZ25pZmljYW50IHJlc3VsdCBhdXRvbWF0aWNhbGx5IGltcGxpZXMgYSBsYXJnZSBvciBpbXBvcnRhbnQgYnVzaW5lc3MgaW1wYWN0LiIsIm8iOlsiVHJ1ZSIsIkZhbHNlIl0sImMiOjF9LHsicSI6IkNvbnN1bWVycyBjYW4gZGlzbGlrZSBhIGRlc2lnbiBlbGVtZW50IGV2ZW4gaWYgaXQgaW5jcmVhc2VzIGNvbnZlcnNpb25zLiIsIm8iOlsiVHJ1ZSIsIkZhbHNlIl0sImMiOjB9LHsicSI6IkluIHRoaXMgZXhwZXJpbWVudCwgd2hpY2ggbWV0cmljIGRlY3JlYXNlZCBmb3IgdGhlIFRpbWVyIGdyb3VwIGNvbXBhcmVkIHRvIENvbnRyb2w/IiwibyI6WyJDb252ZXJzaW9uIFJhdGUiLCJWaXNpdG9ycyIsIkF2ZXJhZ2UgT3JkZXIgVmFsdWUiLCJQdXJjaGFzZXMiXSwiYyI6Mn0seyJxIjoiQSBwLXZhbHVlIHRlbGxzIHlvdSB0aGUgcHJvYmFiaWxpdHkgb2YuLi4iLCJvIjpbIldoZXRoZXIgdGhlIGNvdW50ZG93biB0aW1lciBpcyBhIGdvb2QgYnVzaW5lc3MgZGVjaXNpb24iLCJPYnNlcnZpbmcgYSBkaWZmZXJlbmNlIHRoaXMgbGFyZ2Ugb3IgbGFyZ2VyIGlmIHRoZXJlIGlzIHRydWx5IG5vIGVmZmVjdCIsIkhvdyBtdWNoIGFkZGl0aW9uYWwgcmV2ZW51ZSB0aGUgdGltZXIgd2lsbCBnZW5lcmF0ZSIsIkhvdyBtYW55IHZpc2l0b3JzIHdlcmUgaW5jbHVkZWQgaW4gdGhlIGV4cGVyaW1lbnQiXSwiYyI6MX0seyJxIjoiQSBsb3dlciBwLXZhbHVlIGFsd2F5cyBtZWFucyBhIGJpZ2dlciwgbW9yZSBpbXBvcnRhbnQgZWZmZWN0IHNpemUuIiwibyI6WyJUcnVlIiwiRmFsc2UiXSwiYyI6MX0seyJxIjoiVXNpbmcgdmlzdWFsIHVyZ2VuY3kgY3VlcyB0aGF0IGRvIG5vdCByZWZsZWN0IHJlYWwgc3lzdGVtIGJlaGF2aW9yIGlzIGFuIGV4YW1wbGUgb2Ygd2hpY2ggYnJvYWRlciBkZXNpZ24gY2F0ZWdvcnkgZGlzY3Vzc2VkIGluIGNsYXNzPyIsIm8iOlsiUmVzcG9uc2l2ZSBkZXNpZ24iLCJEZWNlcHRpdmUvZGFyayBwYXR0ZXJuIGRlc2lnbiIsIlNrZXVvbW9ycGhpYyBkZXNpZ24iLCJBY2Nlc3NpYmlsaXR5IGRlc2lnbiJdLCJjIjoxfSx7InEiOiJXaGljaCBtZXRyaWMgaXMgbW9zdCB1c2VmdWwgZm9yIGVzdGltYXRpbmcgYSBjdXN0b21lcidzIGxvbmctdGVybSB2YWx1ZSBiZXlvbmQgYSBzaW5nbGUgdHJhbnNhY3Rpb24/IiwibyI6WyJDb252ZXJzaW9uIFJhdGUiLCJBZGQtT24gUHVyY2hhc2UgUmF0ZSIsIkZ1dHVyZS9MaWZldGltZSBSZXZlbnVlIiwiQXZlcmFnZSBPcmRlciBWYWx1ZSJdLCJjIjoyfSx7InEiOiJVbmRlciBGVEMgZ3VpZGFuY2UsIGEgY291bnRkb3duIHRpbWVyIHVzZWQgaW4gZS1jb21tZXJjZSBjaGVja291dCBzaG91bGQgcmVmbGVjdCBhbiBhY3R1YWwsIGVuZm9yY2VkIGRlYWRsaW5lIHRvIGF2b2lkIGJlaW5nIGNvbnNpZGVyZWQgZGVjZXB0aXZlLiIsIm8iOlsiVHJ1ZSIsIkZhbHNlIl0sImMiOjB9LHsicSI6IldoaWNoIG9mIHRoZSBmb2xsb3dpbmcgYmVzdCBkZXNjcmliZXMgUmV2ZW51ZSBQZXIgVmlzaXRvciAoUlBWKT8iLCJvIjpbIkF2ZXJhZ2UgZG9sbGFycyBzcGVudCBwZXIgY29tcGxldGVkIHB1cmNoYXNlIG9ubHkiLCJUb3RhbCByZXZlbnVlIGRpdmlkZWQgYnkgdG90YWwgdmlzaXRvcnMsIGluY2x1ZGluZyBub24tcHVyY2hhc2VycyIsIlJldmVudWUgY29sbGVjdGVkIG9ubHkgZnJvbSByZXR1cm5pbmcgdmlzaXRvcnMiLCJSZXZlbnVlIGRpdmlkZWQgYnkgbnVtYmVyIG9mIHB1cmNoYXNlcyBvbmx5Il0sImMiOjF9XQ==";
-function unpackQuiz(){
-  try{ return JSON.parse(decodeURIComponent(escape(atob(QUIZ_PACKED)))); }
+const QUIZ_PACKED = "W3sicSI6IldoaWNoIEtQSSBjYXB0dXJlcyBib3RoIGNvbnZlcnNpb24gYmVoYXZpb3IgYW5kIHNwZW5kaW5nIGluIGEgc2luZ2xlIG1ldHJpYz8iLCJvIjpbIkNvbnZlcnNpb24gUmF0ZSIsIkF2ZXJhZ2UgT3JkZXIgVmFsdWUiLCJSZXZlbnVlIFBlciBWaXNpdG9yIiwiVGltZSBvbiBTaXRlIl0sImMiOjJ9LHsicSI6IldoaWNoIG1ldHJpYyBpcyBtb3N0IHVzZWZ1bCBmb3IgZXN0aW1hdGluZyBhIGN1c3RvbWVyJ3MgbG9uZy10ZXJtIHZhbHVlIGJleW9uZCBhIHNpbmdsZSB0cmFuc2FjdGlvbj8iLCJvIjpbIkNvbnZlcnNpb24gUmF0ZSIsIkFkZC1PbiBQdXJjaGFzZSBSYXRlIiwiRnV0dXJlL0xpZmV0aW1lIFJldmVudWUiLCJBdmVyYWdlIE9yZGVyIFZhbHVlIl0sImMiOjJ9XQ==";
+const ETHICS_QUIZ_PACKED = "W3sicSI6IldoaWNoIFUuUy4gZmVkZXJhbCBhZ2VuY3kgcHJpbWFyaWx5IGludmVzdGlnYXRlcyBkZWNlcHRpdmUgY29tbWVyY2lhbCBwcmFjdGljZXM/IiwibyI6WyJGQ0MiLCJGVEMiLCJTRUMiLCJGREEiXSwiYyI6MX0seyJxIjoiVW5kZXIgRlRDIGd1aWRhbmNlLCBhIGNvdW50ZG93biB0aW1lciB1c2VkIGluIGUtY29tbWVyY2UgY2hlY2tvdXQgc2hvdWxkIHJlZmxlY3QgYW4gYWN0dWFsLCBlbmZvcmNlZCBkZWFkbGluZSB0byBhdm9pZCBiZWluZyBjb25zaWRlcmVkIGRlY2VwdGl2ZS4iLCJvIjpbIlRydWUiLCJGYWxzZSJdLCJjIjowfV0=";
+function unpackB64Json(packed){
+  try{ return JSON.parse(decodeURIComponent(escape(atob(packed)))); }
   catch(e){ return []; }
 }
-const QUIZ_BANK = unpackQuiz(); // [{q,o:[...],c:correctIndex}]
+const QUIZ_BANK = unpackB64Json(QUIZ_PACKED); // [{q,o:[...],c:correctIndex}] -- Concept Check (Section 6)
+const ETHICS_QUIZ_BANK = unpackB64Json(ETHICS_QUIZ_PACKED); // [{q,o:[...],c:correctIndex}] -- Ethics section (Section 9)
 
 /* ---------------------------------------------------------------------
    STATE
@@ -405,6 +562,8 @@ function defaultState(){
     screenshots:{},         // "shared" -> {name, dataUrl}
     quizOrder:null,          // array of indexes into QUIZ_BANK, shuffled once
     quizAnswers:{},           // "quiz_<idx>" -> selected option index
+    ethicsAnswers:{},          // "e_<idx>" -> selected option index (ETHICS_QUIZ_BANK)
+    redesignLink:"",            // v0.app shareable link
     resultsAck:false,
     unlockedFlags:null,       // array of booleans, one per section, latched forward
     lastSaved:null
@@ -466,6 +625,87 @@ function shuffledIndexes(n){
 function cssEscape(s){ return s.replace(/[^a-zA-Z0-9_-]/g,"\\$&"); }
 
 /* ---------------------------------------------------------------------
+   AI DISCUSSION HELPER
+   A webpage cannot reach into another site's chat box and type for the
+   student (different origins) — so "open AI and hand it my answer"
+   means: copy a starter prompt to the clipboard, open the tool in a
+   new tab, and the student pastes it in. We fall back to a legacy
+   copy method (and always show the prompt in a selectable box) in
+   case clipboard access is blocked, e.g. when testing from a local
+   file:// page instead of the eventual https:// GitHub Pages URL.
+--------------------------------------------------------------------- */
+const AI_TOOLS = {
+  chatgpt: {label:"ChatGPT", url:"https://chatgpt.com/"},
+  claude:  {label:"Claude",  url:"https://claude.ai/new"},
+  gemini:  {label:"Gemini",  url:"https://gemini.google.com/app"},
+  copilot: {label:"Copilot", url:"https://copilot.microsoft.com/"}
+};
+function fallbackCopyToClipboard(text){
+  try{
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly","");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.left = "-1000px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+function copyToClipboard(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(()=>true, ()=>fallbackCopyToClipboard(text));
+  }
+  return Promise.resolve(fallbackCopyToClipboard(text));
+}
+/* opts: {heading, description, buildPrompt(): string} */
+function renderAIBlock(opts){
+  const wrap = document.createElement("div");
+  wrap.className = "ai-block";
+  const btnsHtml = Object.keys(AI_TOOLS).map(key=>{
+    const t = AI_TOOLS[key];
+    return `<button type="button" class="btn sm ai-btn" data-ai="${key}">Copy prompt &amp; open ${escapeHtml(t.label)} ↗</button>`;
+  }).join("");
+  wrap.innerHTML = `
+    <h3>${escapeHtml(opts.heading)}</h3>
+    <div class="qmeta">${opts.description}</div>
+    <div class="ai-preview-wrap">
+      <label class="qlabel">Step 1 — Read this starter prompt (it's built from your answers above, and updates as you edit them):</label>
+      <textarea class="ai-preview" readonly rows="7"></textarea>
+    </div>
+    <div class="ai-steps"><strong>Step 2</strong> — click a button below. It copies the prompt above to your clipboard and opens that AI tool in a new tab. Click into the chat box there and paste (Ctrl+V, or Cmd+V on Mac), then keep the conversation going: ask follow-ups, push back on what it says, ask it to quiz you.</div>
+    <div class="ai-buttons">${btnsHtml}</div>
+  `;
+  const previewTa = wrap.querySelector(".ai-preview");
+  function refreshPreview(){
+    previewTa.value = opts.buildPrompt();
+  }
+  refreshPreview();
+  // Keep the visible prompt in sync as the student edits earlier answers it's built from.
+  document.addEventListener("input", refreshPreview);
+
+  wrap.querySelectorAll(".ai-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const key = btn.getAttribute("data-ai");
+      const tool = AI_TOOLS[key];
+      refreshPreview();
+      const prompt = previewTa.value;
+      window.open(tool.url, "_blank", "noopener");
+      copyToClipboard(prompt).then(ok=>{
+        showToast(ok
+          ? ("Prompt copied — paste it into " + tool.label + " with Ctrl/Cmd+V.")
+          : ("Couldn't auto-copy — select the text above and copy it manually, then paste into " + tool.label + "."));
+      });
+    });
+  });
+  return wrap;
+}
+
+/* ---------------------------------------------------------------------
    OBFUSCATED VERIFICATION CODE (encode side — decode lives in the
    separate instructor-decoder.html tool)
 --------------------------------------------------------------------- */
@@ -522,6 +762,20 @@ function sectionProgress(section){
     state.quizOrder.forEach((_,idx)=>{ if(state.quizAnswers["quiz_"+idx] !== undefined) completed++; });
     return {total, completed};
   }
+  if(section.type === "ethics"){
+    let total = ETHICS_QUIZ_BANK.length + 1, completed = 0;
+    ETHICS_QUIZ_BANK.forEach((_,idx)=>{ if(state.ethicsAnswers["e_"+idx] !== undefined) completed++; });
+    if(wordCount(state.responses[section.essay.id]) >= 1) completed++;
+    return {total, completed};
+  }
+  if(section.type === "redesign"){
+    let total = 4, completed = 0; // ownIdea, finalIdea, link, screenshot
+    if(wordCount(state.responses[section.ownIdea.id]) >= 1) completed++;
+    if(wordCount(state.responses[section.finalIdea.id]) >= 1) completed++;
+    if((state[section.linkField.key]||"").trim()) completed++;
+    if(state.screenshots.redesign && state.screenshots.redesign.dataUrl) completed++;
+    return {total, completed};
+  }
   if(section.type === "submission"){
     return {total:1, completed: state.studentName.trim() ? 1 : 0};
   }
@@ -575,13 +829,18 @@ function computeAutoScore(){
     const ans = state.quizAnswers["quiz_"+idx];
     if(ans !== undefined && QUIZ_BANK[bankIdx] && ans === QUIZ_BANK[bankIdx].c) quizCorrect++;
   });
+  let ethicsCorrect = 0;
+  ETHICS_QUIZ_BANK.forEach((item, idx)=>{
+    const ans = state.ethicsAnswers["e_"+idx];
+    if(ans !== undefined && ans === item.c) ethicsCorrect++;
+  });
   const q9v = parseFloat(state.pvalues.q9);
   const q10v = parseFloat(state.pvalues.q10);
   const q9ok = !isNaN(q9v) && q9v >= 0.01 && q9v <= 0.03;
   const q10ok = !isNaN(q10v) && q10v >= 0.01 && q10v <= 0.03;
-  const autoScore = quizCorrect + (q9ok?1:0) + (q10ok?1:0);
-  const maxAuto = QUIZ_BANK.length + 2;
-  return {quizCorrect, quizTotal:QUIZ_BANK.length, q9ok, q10ok, autoScore, maxAuto};
+  const autoScore = quizCorrect + ethicsCorrect + (q9ok?1:0) + (q10ok?1:0);
+  const maxAuto = QUIZ_BANK.length + ETHICS_QUIZ_BANK.length + 2;
+  return {quizCorrect, quizTotal:QUIZ_BANK.length, ethicsCorrect, ethicsTotal:ETHICS_QUIZ_BANK.length, q9ok, q10ok, autoScore, maxAuto};
 }
 
 /* ---------------------------------------------------------------------
@@ -731,9 +990,15 @@ function renderSectionBody(section){
   }
 
   if(section.type === "text"){
-    section.questions.forEach(q=> frag.appendChild(renderTextQuestion(q)));
+    section.questions.forEach(q=>{
+      frag.appendChild(renderTextQuestion(q));
+      if(section.aiTask && section.aiTask.afterId === q.id){
+        frag.appendChild(renderAIBlock(section.aiTask));
+      }
+    });
   } else if(section.type === "predictions"){
     frag.appendChild(renderPredictionMatrix(section));
+    if(section.aiTask) frag.appendChild(renderAIBlock(section.aiTask));
     frag.appendChild(renderTextQuestion(section.essay));
   } else if(section.type === "results"){
     frag.appendChild(renderResults(section));
@@ -742,6 +1007,23 @@ function renderSectionBody(section){
     frag.appendChild(renderSharedScreenshot());
     section.questions.forEach(q=> frag.appendChild(renderTextQuestion(q)));
     frag.appendChild(renderQuiz(section));
+  } else if(section.type === "ethics"){
+    frag.appendChild(renderEthicsQuiz());
+    frag.appendChild(renderTextQuestion(section.essay));
+  } else if(section.type === "redesign"){
+    frag.appendChild(renderTextQuestion(section.ownIdea));
+    frag.appendChild(renderAIBlock(section.aiTask));
+    frag.appendChild(renderTextQuestion(section.finalIdea));
+    const v0box = document.createElement("div");
+    v0box.className = "intro-box blue";
+    v0box.innerHTML = section.v0Intro;
+    frag.appendChild(v0box);
+    frag.appendChild(renderLinkInput(section.linkField));
+    frag.appendChild(renderScreenshotUpload({
+      key:"redesign",
+      label:"Upload a screenshot of your final v0.app mockup (required).",
+      help:"This is your evidence in case the link above isn't accessible later."
+    }));
   } else if(section.type === "submission"){
     frag.appendChild(renderSubmission(section));
   }
@@ -867,6 +1149,24 @@ function renderBarMetric(label, cVal, tVal, unit){
   `;
 }
 
+/* Generic single-line text/URL input, bound to a top-level state field
+   (not the responses object) — used for the v0.app share link. */
+function renderLinkInput(field){
+  const wrap = document.createElement("div");
+  wrap.className = "question";
+  const val = state[field.key] || "";
+  wrap.innerHTML = `
+    <label class="qlabel" for="link-${field.key}">${escapeHtml(field.label)}</label>
+    <input type="text" id="link-${field.key}" value="${escapeHtml(val)}" placeholder="${escapeHtml(field.placeholder||"")}">
+  `;
+  const input = wrap.querySelector("input");
+  input.addEventListener("input", ()=>{
+    state[field.key] = input.value;
+    afterChange();
+  });
+  return wrap;
+}
+
 function renderPvalueQuestion(pq){
   const wrap = document.createElement("div");
   wrap.className = "question";
@@ -888,22 +1188,26 @@ function renderPvalueQuestion(pq){
   return wrap;
 }
 
-function renderSharedScreenshot(){
+/* Generic single-screenshot upload widget, reused for both the p-value
+   evidence (key "shared") and the timer-redesign mockup (key "redesign"). */
+function renderScreenshotUpload(opts){
+  const key = opts.key;
   const wrap = document.createElement("div");
   wrap.className = "question";
-  const shot = state.screenshots.shared;
+  const shot = state.screenshots[key];
+  const dropId = "drop-"+key, labelId = "droplabel-"+key, fileId = "file-"+key, previewId = "preview-"+key;
   wrap.innerHTML = `
-    <label class="qlabel">Upload one screenshot showing your p-value calculations for both metrics (required).</label>
-    <div class="qmeta">A single screenshot is fine — for example, a spreadsheet with both calculations, or two calculator results captured together in one image.</div>
-    <div class="file-drop ${shot?'has-file':''}" id="drop-shared">
-      <input type="file" accept="image/*" id="file-shared" style="display:none;">
-      <span id="droplabel-shared">${shot ? "✓ Screenshot uploaded — click to replace" : "Click to upload a screenshot (PNG/JPG, under 3 MB)"}</span>
+    <label class="qlabel">${opts.label}</label>
+    <div class="qmeta">${opts.help}</div>
+    <div class="file-drop ${shot?'has-file':''}" id="${dropId}">
+      <input type="file" accept="image/*" id="${fileId}" style="display:none;">
+      <span id="${labelId}">${shot ? "✓ Screenshot uploaded — click to replace" : "Click to upload a screenshot (PNG/JPG, under 3 MB)"}</span>
     </div>
-    <div id="preview-shared"></div>
+    <div id="${previewId}"></div>
   `;
-  const drop = wrap.querySelector("#drop-shared");
-  const dropLabel = wrap.querySelector("#droplabel-shared");
-  const fileInput = wrap.querySelector("#file-shared");
+  const drop = wrap.querySelector("#"+cssEscape(dropId));
+  const dropLabel = wrap.querySelector("#"+cssEscape(labelId));
+  const fileInput = wrap.querySelector("#"+cssEscape(fileId));
   drop.addEventListener("click", ()=> fileInput.click());
   fileInput.addEventListener("change", (e)=>{
     const file = e.target.files[0];
@@ -914,7 +1218,7 @@ function renderSharedScreenshot(){
     }
     const reader = new FileReader();
     reader.onload = ()=>{
-      state.screenshots.shared = {name:file.name, dataUrl:reader.result};
+      state.screenshots[key] = {name:file.name, dataUrl:reader.result};
       renderPreview();
       drop.classList.add("has-file");
       dropLabel.textContent = "✓ Screenshot uploaded — click to replace";
@@ -922,17 +1226,18 @@ function renderSharedScreenshot(){
     };
     reader.readAsDataURL(file);
   });
-  const previewHolder = wrap.querySelector("#preview-shared");
+  const previewHolder = wrap.querySelector("#"+cssEscape(previewId));
   function renderPreview(){
-    const s = state.screenshots.shared;
+    const s = state.screenshots[key];
     if(!s){ previewHolder.innerHTML = ""; return; }
+    const removeId = "remove-"+key;
     previewHolder.innerHTML = `
       <div class="file-preview">
         <img src="${s.dataUrl}" alt="Screenshot preview">
-        <div><div class="fname">${escapeHtml(s.name)}</div><button type="button" class="remove-file" id="removeSharedShot">Remove</button></div>
+        <div><div class="fname">${escapeHtml(s.name)}</div><button type="button" class="remove-file" id="${removeId}">Remove</button></div>
       </div>`;
-    previewHolder.querySelector("#removeSharedShot").addEventListener("click", ()=>{
-      delete state.screenshots.shared;
+    previewHolder.querySelector("#"+cssEscape(removeId)).addEventListener("click", ()=>{
+      delete state.screenshots[key];
       previewHolder.innerHTML = "";
       drop.classList.remove("has-file");
       dropLabel.textContent = "Click to upload a screenshot (PNG/JPG, under 3 MB)";
@@ -941,6 +1246,13 @@ function renderSharedScreenshot(){
   }
   renderPreview();
   return wrap;
+}
+function renderSharedScreenshot(){
+  return renderScreenshotUpload({
+    key:"shared",
+    label:"Upload one screenshot showing your p-value calculations for both metrics (required).",
+    help:"A single screenshot is fine — for example, a spreadsheet with both calculations, or two calculator results captured together in one image."
+  });
 }
 
 function renderQuiz(section){
@@ -970,6 +1282,40 @@ function renderQuiz(section){
     qwrap.querySelectorAll("input[type=radio]").forEach(inp=>{
       inp.addEventListener("change",(e)=>{
         state.quizAnswers[name] = parseInt(e.target.value,10);
+        afterChange();
+      });
+    });
+    wrap.appendChild(qwrap);
+  });
+  return wrap;
+}
+
+function renderEthicsQuiz(){
+  const wrap = document.createElement("div");
+  wrap.style.marginBottom = "20px";
+  const header = document.createElement("h3");
+  header.style.fontSize = "15px";
+  header.style.color = "var(--green-dark)";
+  header.textContent = "Quick Concept Check";
+  wrap.appendChild(header);
+  const p = document.createElement("div");
+  p.className = "qmeta";
+  p.style.marginBottom = "10px";
+  p.textContent = "Two questions, scored automatically.";
+  wrap.appendChild(p);
+
+  ETHICS_QUIZ_BANK.forEach((item, idx)=>{
+    const qwrap = document.createElement("div");
+    qwrap.className = "quiz-q";
+    const name = "e_"+idx;
+    const opts = item.o.map((optText, oi)=>{
+      const checked = state.ethicsAnswers[name] === oi ? "checked" : "";
+      return `<label class="quiz-opt"><input type="radio" name="${name}" value="${oi}" ${checked}> ${escapeHtml(optText)}</label>`;
+    }).join("");
+    qwrap.innerHTML = `<div class="qn">${idx+1}. ${escapeHtml(item.q)}</div>${opts}`;
+    qwrap.querySelectorAll("input[type=radio]").forEach(inp=>{
+      inp.addEventListener("change",(e)=>{
+        state.ethicsAnswers[name] = parseInt(e.target.value,10);
         afterChange();
       });
     });
@@ -1011,6 +1357,8 @@ function buildSubmissionHtml(){
     max: scoreInfo.maxAuto,
     mc: scoreInfo.quizCorrect,
     mcT: scoreInfo.quizTotal,
+    ec: scoreInfo.ethicsCorrect,
+    ecT: scoreInfo.ethicsTotal,
     q9: scoreInfo.q9ok ? 1 : 0,
     q10: scoreInfo.q10ok ? 1 : 0,
     ts: new Date().toISOString()
@@ -1068,6 +1416,36 @@ function buildSubmissionHtml(){
         sectionsHtml += `<tr><td>${idx+1}</td><td>${escapeHtml(item.q)}</td><td>${escapeHtml(ansText)}</td></tr>`;
       });
       sectionsHtml += `</table>`;
+    } else if(section.type==="ethics"){
+      sectionsHtml += `<h2>Section ${section.number}: ${escapeHtml(section.title)}</h2>`;
+      sectionsHtml += `<h3>Quick Concept Check</h3><table class="ex-table"><tr><th>#</th><th>Question</th><th>Student Answer</th></tr>`;
+      ETHICS_QUIZ_BANK.forEach((item, idx)=>{
+        const ans = state.ethicsAnswers["e_"+idx];
+        const ansText = (ans!==undefined && item.o[ans]!==undefined) ? item.o[ans] : "(no answer)";
+        sectionsHtml += `<tr><td>${idx+1}</td><td>${escapeHtml(item.q)}</td><td>${escapeHtml(ansText)}</td></tr>`;
+      });
+      sectionsHtml += `</table>`;
+      const val = state.responses[section.essay.id] || "";
+      sectionsHtml += `<div class="ex-q"><div class="ex-prompt">${escapeHtml(section.essay.prompt)}</div>
+        <div class="ex-meta">Word count: ${wordCount(val)}</div>
+        <div class="ex-ans">${escapeHtml(val).replace(/\n/g,"<br>")}</div></div>`;
+    } else if(section.type==="redesign"){
+      sectionsHtml += `<h2>Section ${section.number}: ${escapeHtml(section.title)}</h2>`;
+      const ownVal = state.responses[section.ownIdea.id] || "";
+      sectionsHtml += `<div class="ex-q"><div class="ex-prompt">${escapeHtml(section.ownIdea.prompt)}</div>
+        <div class="ex-meta">Word count: ${wordCount(ownVal)}</div>
+        <div class="ex-ans">${escapeHtml(ownVal).replace(/\n/g,"<br>")}</div></div>`;
+      const finalVal = state.responses[section.finalIdea.id] || "";
+      sectionsHtml += `<div class="ex-q"><div class="ex-prompt">${escapeHtml(section.finalIdea.prompt)}</div>
+        <div class="ex-meta">Word count: ${wordCount(finalVal)}</div>
+        <div class="ex-ans">${escapeHtml(finalVal).replace(/\n/g,"<br>")}</div></div>`;
+      const link = state[section.linkField.key] || "";
+      const redesignShot = state.screenshots.redesign;
+      sectionsHtml += `<div class="ex-q"><div class="ex-prompt">v0.app design link</div>
+        <div class="ex-ans">${link ? escapeHtml(link) : "(none provided)"}</div>
+        <div class="ex-meta" style="margin-top:8px;">Mockup screenshot: ${redesignShot ? escapeHtml(redesignShot.name) : "(none uploaded)"}</div>
+        ${redesignShot ? `<img class="ex-shot" src="${redesignShot.dataUrl}" alt="${escapeHtml(redesignShot.name)}">` : ""}
+      </div>`;
     }
   });
 
@@ -1153,7 +1531,50 @@ function init(){
   saveState();
 }
 
-document.addEventListener("DOMContentLoaded", init);
+function initScenarioMockup(){
+  const banner = document.getElementById("mockTimerBanner");
+  const textEl = document.getElementById("mockTimerText");
+  const countEl = document.getElementById("mockTimerCount");
+  if(!banner || !textEl || !countEl) return;
+
+  const START_SECONDS = 300; // 5:00
+  let secondsLeft = START_SECONDS;
+  let revealing = false;
+
+  function format(s){
+    const m = Math.floor(s/60);
+    const ss = Math.floor(s%60);
+    return m + ":" + String(ss).padStart(2,"0");
+  }
+
+  function tick(){
+    if(revealing) return;
+    secondsLeft -= 3;
+    if(secondsLeft > 0){
+      countEl.textContent = format(secondsLeft);
+    } else {
+      // Timer hits zero: reveal that it was fake, then reset and loop.
+      revealing = true;
+      countEl.textContent = "0:00";
+      banner.style.background = "linear-gradient(90deg,#1f9e63,#21c1a3)";
+      textEl.textContent = "Time's up — but notice: checkout still works ✅";
+      countEl.style.display = "none";
+      setTimeout(()=>{
+        banner.style.background = "";
+        textEl.textContent = "Your seats are reserved for:";
+        countEl.style.display = "";
+        secondsLeft = START_SECONDS;
+        countEl.textContent = format(secondsLeft);
+        revealing = false;
+      }, 4500);
+    }
+  }
+
+  countEl.textContent = format(secondsLeft);
+  setInterval(tick, 120);
+}
+
+document.addEventListener("DOMContentLoaded", ()=>{ init(); initScenarioMockup(); });
 
 })();
 </script>
